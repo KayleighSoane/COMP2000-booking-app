@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.chip.Chip xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:layout_columnWeight="1"
+    android:layout_gravity="center_horizontal"
+    android:layout_margin="6dp"
+    android:minHeight="48dp"
+    android:textAlignment="center"
+    android:textSize="18sp"
+    app:chipCornerRadius="12dp">
+    <!-- grid layout has 2 columns = 2 weight. set to 1 so two chips per row -->
+</com.google.android.material.chip.Chip>

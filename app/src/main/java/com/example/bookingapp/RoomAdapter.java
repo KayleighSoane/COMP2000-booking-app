@@ -49,7 +49,7 @@ public class RoomAdapter extends RecyclerView.Adapter<RoomAdapter.RoomViewHolder
     @NonNull
     @Override
     public RoomViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
-        View view = LayoutInflater.from(parent.getContext()).inflate(R.layout.roomcardtemplate, parent, false);
+        View view = LayoutInflater.from(parent.getContext()).inflate(R.layout.templateroomcard, parent, false);
         return new RoomViewHolder(view);
     }
 
