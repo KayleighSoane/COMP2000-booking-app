@@ -54,7 +54,9 @@
         android:layout_weight="1"
         android:gravity="center_horizontal"
         android:orientation="vertical"
-        app:layout_constraintBottom_toTopOf="@id/navDivider4"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/backbut"
         app:layout_constraintWidth_max="800dp">
 
@@ -83,7 +85,7 @@
             android:layout_height="match_parent"
             android:padding="10dp"
             android:paddingBottom="40dp"
-            android:scrollbars="none" >
+            android:scrollbars="none">
             <!-- not recycler view - easier to process booking slots if they are independent, not recycled -->
 
             <com.google.android.material.chip.ChipGroup
@@ -104,28 +106,8 @@
         layout="@layout/booking_bottomsheet"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        app:layout_constraintBottom_toBottomOf="@id/bottomNavigationView"
+        android:visibility="gone"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        android:visibility="gone" /> <!-- can make visible when a booking is pressed -->
+        app:layout_constraintStart_toStartOf="parent" /> <!-- can make visible when a booking is pressed -->
 
-    <com.google.android.material.divider.MaterialDivider
-        android:id="@+id/navDivider4"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        app:layout_constraintBottom_toTopOf="@id/bottomNavigationView"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent" />
-
-    <com.google.android.material.bottomnavigation.BottomNavigationView
-        android:id="@+id/bottomNavigationView"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:background="@color/white"
-        app:itemIconSize="40dp"
-        app:labelVisibilityMode="unlabeled"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:menu="@menu/menu_tabs" />
 </androidx.constraintlayout.widget.ConstraintLayout>

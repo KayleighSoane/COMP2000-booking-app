@@ -2,36 +2,41 @@ package com.example.bookingapp;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.view.LayoutInflater;
 import android.view.View;
+import android.view.ViewGroup;
 import android.widget.Button;
 import android.widget.ImageButton;
 import android.widget.ImageView;
 import android.widget.TextView;
 
-import androidx.appcompat.app.AppCompatActivity;
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+import androidx.fragment.app.Fragment;
 
 import com.google.android.material.bottomsheet.BottomSheetDialog;
 
-public class BookingDetails extends AppCompatActivity {
+public class BookingDetailsFragment extends Fragment {
+
+    public BookingDetailsFragment() {} // empty constructor required for fragment
+
+    @Nullable
     @Override
-    protected void onCreate(Bundle savedInstanceState) {
-        super.onCreate(savedInstanceState);
-        setContentView(R.layout.bookingdetails);
+    public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
+        View view = inflater.inflate(R.layout.bookingdetails, container, false);
 
-        NavigationHelper.setupBottomNav(this, R.id.bookings);
+        Bundle args = getArguments();
+        int roomimage = args.getInt("roomImage", R.drawable.room1);
+        String roomname = args.getString("roomName");
+        String roomdate = args.getString("roomDate");
+        String roomtime = args.getString("roomTime");
+        String roomstatus = args.getString("roomStatus");
 
-        Intent previntent = getIntent(); // previntent is intent from mybookings
-        int roomimage = previntent.getIntExtra("roomImage", R.drawable.room1);
-        String roomname = previntent.getStringExtra("roomName");
-        String roomdate = previntent.getStringExtra("roomDate");
-        String roomtime = previntent.getStringExtra("roomTime");
-        String roomstatus = previntent.getStringExtra("roomStatus");
-
-        ImageView roomimageview = findViewById(R.id.imageView8);
-        TextView roomnametext = findViewById(R.id.textView21);
-        TextView roomdatetext = findViewById(R.id.textView22);
-        TextView roomtimetext = findViewById(R.id.textView23);
-        TextView roomstatustext = findViewById(R.id.textView25);
+        ImageView roomimageview = view.findViewById(R.id.imageView8);
+        TextView roomnametext = view.findViewById(R.id.textView21);
+        TextView roomdatetext = view.findViewById(R.id.textView22);
+        TextView roomtimetext = view.findViewById(R.id.textView23);
+        TextView roomstatustext = view.findViewById(R.id.textView25);
 
         if (roomimageview != null) { roomimageview.setImageResource(roomimage); }
         if (roomname != null) { roomnametext.setText(roomname); }
@@ -39,23 +44,19 @@ public class BookingDetails extends AppCompatActivity {
         if (roomtime != null) { roomtimetext.setText(roomtime); }
         if (roomstatus != null) { roomstatustext.setText(roomstatus); }
 
-        ImageButton backButton = findViewById(R.id.backbut2);
-        backButton.setOnClickListener(v -> {
-            finish();
-        });
-
-        // Cancel Booking button
-        Button btnCancelBooking = findViewById(R.id.button2);
-        if (btnCancelBooking != null) { btnCancelBooking.setOnClickListener(v -> {
-            showCancelBottomSheet(roomname, roomdate, roomtime);
+        ImageButton backButton = view.findViewById(R.id.backbut2);
+        if (backButton != null) {
+            backButton.setOnClickListener(v -> {
+                getParentFragmentManager().popBackStack();
             });
         }
 
+        return view;
 
     }
 
     private void showCancelBottomSheet(String roomName, String date, String time) {
-        BottomSheetDialog bottomSheetDialog = new BottomSheetDialog(BookingDetails.this);
+        BottomSheetDialog bottomSheetDialog = new BottomSheetDialog(requireContext());
         View sheetview = getLayoutInflater().inflate(R.layout.cancel_bottomsheet, null); // inflate the bottom sheet
         bottomSheetDialog.setContentView(sheetview);
 
@@ -76,7 +77,7 @@ public class BookingDetails extends AppCompatActivity {
         if(cancelbutton != null) {
             cancelbutton.setOnClickListener(v -> {
                 bottomSheetDialog.dismiss();
-                finish();
+                getParentFragmentManager().popBackStack(); // dismiss the bottom sheet and go back to previous fragment
             });
 
         }

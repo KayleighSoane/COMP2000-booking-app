@@ -1,35 +1,46 @@
 package com.example.bookingapp;
 
 import android.os.Bundle;
-import android.content.Intent;
-import android.widget.Button;
 
-import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.graphics.Insets;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowInsetsCompat;
+import androidx.fragment.app.Fragment;
+
+import com.google.android.material.navigation.NavigationBarView;
 
 public class MainActivity extends AppCompatActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        EdgeToEdge.enable(this);
         setContentView(R.layout.activity_main);
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
-            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
-            return insets;
-        });
 
-        Button btnLogIn = findViewById(R.id.button); // go to RoomMain when button is pressed
-        btnLogIn.setOnClickListener(v -> {
-            Intent intent = new Intent(MainActivity.this, MainRooms.class);
-            startActivity(intent);
-            finish();
-        });
+        if (savedInstanceState == null) {
+            loadFragment(new MainRoomsFragment());
+        }
 
+        NavigationBarView nav = findViewById(R.id.bottomNavigationView);
+
+        if (nav!= null) {
+            nav.setOnItemSelectedListener(item -> {
+                int id = item.getItemId();
+                if (id == R.id.rooms) {
+                    loadFragment(new MainRoomsFragment());
+                    return true;
+                } else if (id == R.id.bookings) {
+                    loadFragment(new MyBookingsFragment());
+                    return true;
+                } else if (id == R.id.requests) {
+                    loadFragment(new RequestsPageFragment());
+                    return true;
+                }
+                return false;
+            });
+        }
+    }
+
+    private void loadFragment(Fragment fragment) {
+        getSupportFragmentManager().beginTransaction()
+                .replace(R.id.fragmentContainer, fragment)
+                .commit();
     }
 }
-

@@ -12,7 +12,7 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.BookingApp">
         <activity
-            android:name=".MainActivity"
+            android:name=".LoginPage"
             android:exported="true"
             android:windowSoftInputMode="adjustResize"
             android:screenOrientation="portrait">
@@ -22,16 +22,7 @@
             </intent-filter>
         </activity>
 
-        <activity android:name=".MainRooms" android:screenOrientation="portrait" />
-        <activity android:name=".RoomDetails" android:screenOrientation="portrait" />
-        <activity android:name=".BookingTimes" android:screenOrientation="portrait" />
-        <activity android:name=".MyBookings" android:screenOrientation="portrait" />
-        <activity android:name=".BookingDetails" android:screenOrientation="portrait" />
-        <activity android:name=".RequestsPage" android:screenOrientation="portrait" />
-<!--        <activity android:name=".Booking_BottomSheet" android:screenOrientation="portrait" />-->
-<!--        <activity android:name=".Cancel_BottomSheet" android:screenOrientation="portrait" />-->
-
-
+        <activity android:name=".MainActivity" android:screenOrientation="portrait" />
 
     </application>
 
@@ -89,5 +80,6 @@
     CHANGES MADE TO INITIAL PLAN:
     changed booking slots to 30 min intervals
     changed room card layout, size was unnecessary
+    get rid of ipad layouts, make dark theme instead?
 
 -->
