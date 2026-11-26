@@ -24,28 +24,70 @@
 
         <activity android:name=".MainRooms" android:screenOrientation="portrait" />
         <activity android:name=".RoomDetails" android:screenOrientation="portrait" />
-        <activity android:name=".BookingTimesEmployee" android:screenOrientation="portrait" />
+        <activity android:name=".BookingTimes" android:screenOrientation="portrait" />
         <activity android:name=".MyBookings" android:screenOrientation="portrait" />
         <activity android:name=".BookingDetails" android:screenOrientation="portrait" />
+        <activity android:name=".RequestsPage" android:screenOrientation="portrait" />
+<!--        <activity android:name=".Booking_BottomSheet" android:screenOrientation="portrait" />-->
+<!--        <activity android:name=".Cancel_BottomSheet" android:screenOrientation="portrait" />-->
+
 
 
     </application>
 
 </manifest>
 
-<!-- prototype for assignment 1:
-    Employees view only
-    All screens required to complete the tasks but don't actually need to complete the tasks
-    Don't need profile page?
-    UI and navigation between pages only - no backend just java and xml
-    Can hardcode some stuff that requires database just for prototype
-    HCI principles - accessibility screen reader text
-    Nav needs to be functioning DONE
-    Room cards in RoomMain need to be functioning DONE
-    Calendar in RoomTemplate needs to be functioning to see RoomDate DONE
+<!--
+    Assignment 2 to do:
 
+    Create manager UI
+    Implement notification system
+    Create database
+    Implement system for selecting time slots
+    Implement booking creation and adding booking card to my bookings
+    Add toasts to tell if bookings / cancellations are successful or not
+    Implement login system and remember me (API)
+    Create app logo and add to login page
+    Update UI colours & animations
+    Find places to put booking & cancellation reasons
+    Account screen to view notification log and log out
 
+    make views into fragments? maintains scroll positions on each screen.
+    Single-activity architecture - 1 activity with nav bar and fragment container.
+    Add bottom sheets to a fragment group
 
+    User role management:
+    When user logs in, checks user's role and updates UI accordingly
+    Dynamically change UI based on user role
+    If employee logged in, hide buttons & elements only managers are allowed to see & use
+    Both user types can use the same layouts and activities
+    Will only need to implement the extra activities for managers to carry out extra responsibilities
+    If roles have different buttons but in the same place, place them overlapping - when logged in, one will disappear.
+        ^ = frame layout
+    One Java file to control all employee / manager access across all screens
 
-    Can make booking and cancel bottom sheets but might not be functional until database created
+    Manager UI:
+    - Need to see all slots booked or available
+    - need requests management page
+    - need employee requests to show on requests page
+    - need to be able to view cancel any existing booking (use existing bookingdetails and cancel_bottomsheet?)
+    - need to be able to book instead of sending request (use existing booking_bottomsheet?)
+
+    Requests page:
+    displays rooms and no. requests for each room. press on a room and see requests
+    confirmation screen for approve booking
+    reuse existing adapters with different template?
+
+    task checklist:
+    Update layouts to include manager buttons & screens DONE
+    Requests page HALTED TO MAKE FRAGMENTS
+    Change activities into fragments
+    Create login system & assign roles
+    Implement hiding buttons & elements based on user role
+    Check it works for each user role
+
+    CHANGES MADE TO INITIAL PLAN:
+    changed booking slots to 30 min intervals
+    changed room card layout, size was unnecessary
+
 -->

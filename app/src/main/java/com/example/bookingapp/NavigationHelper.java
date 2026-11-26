@@ -38,9 +38,25 @@ public class NavigationHelper {
                 return true;
 
             } else if (id == R.id.account) { // if click on account icon
-                // activity.startActivity(new Intent(activity, Account.class));
+//                if (!(activity instanceof AccountPage)) {
+//                    Intent intent = new Intent(activity, AccountPage.class); // same as above
+//                    intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
+//                    activity.startActivity(intent);
+//                    activity.overridePendingTransition(0, 0);
+//                 }
                 return true;
+
+            } else if (id == R.id.requests) { // FOR MANAGERS - HIDDEN FOR EMPLOYEES
+                if (!(activity instanceof RequestsPage)) {
+                    Intent intent = new Intent(activity, RequestsPage.class); // same as above
+                    intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
+                    activity.startActivity(intent);
+                    activity.overridePendingTransition(0, 0);
+                }
+                return true;
+
             }
+
             return false;
         });
     }

@@ -5,6 +5,7 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     app:cardBackgroundColor="@color/white"
+    app:cardElevation="12dp"
     app:layout_constraintStart_toStartOf="parent"
     app:layout_constraintTop_toTopOf="parent"
     app:shapeAppearanceOverlay="@style/ShapeAppearance.BottomSheet">
@@ -33,7 +34,7 @@
                 android:background="@color/grey" />
 
             <TextView
-                android:id="@+id/textView12"
+                android:id="@+id/cancelbooking"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="50dp"
@@ -43,7 +44,7 @@
                 android:textStyle="bold" />
 
             <TextView
-                android:id="@+id/tvRoom"
+                android:id="@+id/cancelroomname"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="20dp"
@@ -53,7 +54,16 @@
                 android:textStyle="bold" />
 
             <TextView
-                android:id="@+id/textView8"
+                android:id="@+id/cancelusername"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="5dp"
+                android:text="Name"
+                android:textSize="18sp" />
+            <!-- for when manager cancels another user's booking -->
+
+            <TextView
+                android:id="@+id/canceldate"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="5dp"
@@ -61,15 +71,15 @@
                 android:textSize="18sp" />
 
             <TextView
-                android:id="@+id/textView9"
+                android:id="@+id/canceltime"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="50dp"
-                android:text="time / booking length"
+                android:text="Booking length"
                 android:textSize="18sp" />
 
             <TextView
-                android:id="@+id/textView13"
+                android:id="@+id/cancelreason"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="Reason for cancelling:"
@@ -77,7 +87,7 @@
                 android:textStyle="bold" />
 
             <EditText
-                android:id="@+id/editTextText"
+                android:id="@+id/cancelinputreason"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="50dp"
@@ -88,7 +98,7 @@
                 android:textSize="18sp" />
 
             <com.google.android.material.button.MaterialButton
-                android:id="@+id/btnCancelSheet"
+                android:id="@+id/cancelbutton"
                 android:layout_width="match_parent"
                 android:layout_height="54dp"
                 android:layout_marginTop="16dp"

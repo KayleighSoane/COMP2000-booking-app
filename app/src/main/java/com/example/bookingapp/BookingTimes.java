@@ -3,7 +3,6 @@ package com.example.bookingapp;
 import android.os.Bundle;
 import android.content.Intent;
 import android.view.ViewGroup;
-import android.widget.GridLayout;
 import android.widget.ImageButton;
 import android.widget.ImageView;
 import android.widget.TextView;
@@ -13,11 +12,11 @@ import com.google.android.material.chip.Chip;
 
 import java.util.Locale;
 
-public class BookingTimesEmployee extends AppCompatActivity {
+public class BookingTimes extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.bookingtimes_employee);
+        setContentView(R.layout.bookingtimes);
 
         NavigationHelper.setupBottomNav(this, R.id.rooms);
 

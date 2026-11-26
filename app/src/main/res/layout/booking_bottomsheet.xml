@@ -1,17 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
-<com.google.android.material.card.MaterialCardView
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/bottomConfirmPanel"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    app:cardElevation="12dp"
-    app:strokeColor="@color/grey"
-    app:strokeWidth="1dp"
-    app:shapeAppearanceOverlay="@style/ShapeAppearance.BottomSheet"
-    app:layout_behavior="com.google.android.material.bottomsheet.BottomSheetBehavior"
     app:behavior_hideable="true"
-    app:behavior_peekHeight="100dp"> <!-- behaviour attributes make the sheet able to be
+    app:behavior_peekHeight="100dp"
+    app:cardElevation="12dp"
+    app:layout_behavior="com.google.android.material.bottomsheet.BottomSheetBehavior"
+    app:shapeAppearanceOverlay="@style/ShapeAppearance.BottomSheet"
+    app:strokeColor="@color/grey"> <!-- behaviour attributes make the sheet able to be
     stretched and minimized -->
 
     <!-- this bottomsheet is not yet implemented -->
@@ -38,7 +36,7 @@
                 android:background="@color/grey" />
 
             <TextView
-                android:id="@+id/textView12"
+                android:id="@+id/sheetbooking"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="50dp"
@@ -48,7 +46,7 @@
                 android:textStyle="bold" />
 
             <TextView
-                android:id="@+id/tvRoom"
+                android:id="@+id/sheetroomname"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="20dp"
@@ -58,7 +56,15 @@
                 android:textStyle="bold" />
 
             <TextView
-                android:id="@+id/textView8"
+                android:id="@+id/sheetusername"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="5dp"
+                android:text="Name"
+                android:textSize="18sp" />
+
+            <TextView
+                android:id="@+id/sheetdate"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="5dp"
@@ -66,15 +72,15 @@
                 android:textSize="18sp" />
 
             <TextView
-                android:id="@+id/textView9"
+                android:id="@+id/sheettime"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="50dp"
-                android:text="time / booking length"
+                android:text="Booking Length"
                 android:textSize="18sp" />
 
             <TextView
-                android:id="@+id/textView13"
+                android:id="@+id/sheetreason"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="Reason for booking:"
@@ -82,7 +88,7 @@
                 android:textStyle="bold" />
 
             <EditText
-                android:id="@+id/editTextText"
+                android:id="@+id/sheetreasoninput"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="50dp"
@@ -92,14 +98,29 @@
                 android:minHeight="48dp"
                 android:textSize="18sp" />
 
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/btnCancelSheet"
+            <FrameLayout
                 android:layout_width="match_parent"
-                android:layout_height="54dp"
-                android:layout_marginTop="16dp"
-                android:text="Request Booking"
-                android:textSize="18sp"
-                app:cornerRadius="12dp" />
+                android:layout_height="wrap_content">
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/managercreatebooking"
+                    android:layout_width="match_parent"
+                    android:layout_height="54dp"
+                    android:layout_marginTop="16dp"
+                    android:text="Create Booking"
+                    android:textSize="18sp"
+                    app:cornerRadius="12dp" />
+                <!-- viewable for managers and not for employees -->
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/requestbutton"
+                    android:layout_width="match_parent"
+                    android:layout_height="54dp"
+                    android:layout_marginTop="16dp"
+                    android:text="Request Booking"
+                    android:textSize="18sp"
+                    app:cornerRadius="12dp" />
+            </FrameLayout>
 
         </LinearLayout>
     </androidx.constraintlayout.widget.ConstraintLayout>

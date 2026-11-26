@@ -64,10 +64,10 @@ public class BookingDetails extends AppCompatActivity {
                     .setBackgroundResource(android.R.color.transparent); // ets background transparent instead of white
         }
 
-        TextView cancelroom = sheetview.findViewById(R.id.tvRoom);
-        TextView canceldate = sheetview.findViewById(R.id.textView8);
-        TextView canceltime = sheetview.findViewById(R.id.textView9);
-        Button cancelbutton = sheetview.findViewById(R.id.btnCancelSheet);
+        TextView cancelroom = sheetview.findViewById(R.id.cancelroomname);
+        TextView canceldate = sheetview.findViewById(R.id.canceldate);
+        TextView canceltime = sheetview.findViewById(R.id.canceltime);
+        Button cancelbutton = sheetview.findViewById(R.id.cancelbutton);
 
         if (cancelroom != null) { cancelroom.setText(roomName); }
         if (canceldate != null) { canceldate.setText(date); }

@@ -7,6 +7,10 @@
         android:title="@string/tab_rooms" />
 
     <item
+        android:id="@+id/requests"
+        android:icon="@drawable/ic_requests"
+        android:title="@string/tab_requests" />
+    <item
         android:id="@+id/bookings"
         android:icon="@drawable/ic_booking"
         android:title="@string/tab_bookings" />

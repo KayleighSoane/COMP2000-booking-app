@@ -19,12 +19,23 @@ public class RoomAdapter extends RecyclerView.Adapter<RoomAdapter.RoomViewHolder
 
     private final List<Room> roomList; // declares variable to hold all rooms in a list. defined in RoomMain.java
     private final OnRoomClickListener clickListener; // action to take when room is tapped
+    private final boolean isRequestsPage; // determine whether to show request count
 
     // constructor - receives list of rooms and click listener to save in their assigned variables
     // room list is taken from RoomMain.java and stored in roomList
     // click listener is taken from RoomMain.java and stored in clickListener
+
+    // constructor for requests page
+    public RoomAdapter(List<Room> roomList, boolean isRequestsPage, OnRoomClickListener clickListener) {
+        this.roomList = roomList;
+        this.isRequestsPage = isRequestsPage; // set to true
+        this.clickListener = clickListener;
+    }
+
+    //alternative constructor for when not requests page
     public RoomAdapter(List<Room> roomList, OnRoomClickListener clickListener) {
         this.roomList = roomList;
+        this.isRequestsPage = false;
         this.clickListener = clickListener;
     }
 
@@ -35,35 +46,48 @@ public class RoomAdapter extends RecyclerView.Adapter<RoomAdapter.RoomViewHolder
         TextView tvTypetitle;
         ImageView imageView;
 
-        public RoomViewHolder(@NonNull View itemView) {
+        public RoomViewHolder(@NonNull View itemView, boolean isRequestsPage) {
             super(itemView); // super means the parent class
-            tvTitle = itemView.findViewById(R.id.titleRoom1);
-            tvTypetitle = itemView.findViewById(R.id.textView1);
-            tvSubtitle = itemView.findViewById(R.id.textView3);
-            imageView = itemView.findViewById(R.id.imageView1);
-        } // constructor, connects the views to the corresponding variables from roomcardtemplate
-    }
 
+            if (isRequestsPage) {
+                tvTitle = itemView.findViewById(R.id.reqroomtitle);
+                tvSubtitle = itemView.findViewById(R.id.reqcount);
+            } else {
+                tvTitle = itemView.findViewById(R.id.titleRoom1);
+                tvSubtitle = itemView.findViewById(R.id.textView3);
+                tvTypetitle = itemView.findViewById(R.id.textView1);
+                imageView = itemView.findViewById(R.id.imageView1);
+            }
+        }
+    }
 
     // creates room card
     @NonNull
     @Override
     public RoomViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
-        View view = LayoutInflater.from(parent.getContext()).inflate(R.layout.templateroomcard, parent, false);
-        return new RoomViewHolder(view);
-    }
+        int layoutId = isRequestsPage ? R.layout.templaterequestroom : R.layout.templateroomcard;
+        // if requests page, use templaterequestroom, else use templateroomcard
 
+        View view = LayoutInflater.from(parent.getContext()).inflate(layoutId, parent, false);
+        return new RoomViewHolder(view, isRequestsPage);
+        // instead of directly inflating remplateroomcard, inflates templaterequestroom if it is true
+    }
 
     @Override // binds data to room cards
     public void onBindViewHolder(@NonNull RoomViewHolder holder, int position) {
         Room room = roomList.get(position);
         holder.tvTitle.setText(room.getName());
-        holder.tvTypetitle.setText(room.getType());
-        holder.tvSubtitle.setText("Capacity: " + room.getCapacity());
-        holder.imageView.setImageResource(room.getImageResId());
+
+        if (isRequestsPage) {
+            holder.tvSubtitle.setText(room.getRequestCount() + " requests");
+        } else {
+            if (holder.tvTypetitle != null) {
+                holder.tvTypetitle.setText(room.getType()); }
+            holder.tvSubtitle.setText("Capacity: " + room.getCapacity());
+            holder.imageView.setImageResource(room.getImageResId());
+        }
         holder.itemView.setOnClickListener(v -> clickListener.onRoomClick(room));
     }
-
 
     // identifies number of cards to render based on room list size
     @Override
