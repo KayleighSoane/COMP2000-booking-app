@@ -1,6 +1,6 @@
 package com.example.bookingapp;
 
-// this is the template fpr the room data of each room
+// this is the template fpr the room data of each room, includes room cards on requests page
 public class Room {
     private final String name;
     private final String type;

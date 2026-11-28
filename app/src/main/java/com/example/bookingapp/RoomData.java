@@ -16,5 +16,6 @@ public class RoomData {
         list.add(new Room("Room 7", "Seminar Room", "50", "AV equipment, presentation facilities", "Suitable for large presentations, staff briefings and training events.", R.drawable.room7, 0));
         return list;
     }
-    // make data accessible for both mainrooms and requestspage
+    // makes room data accessible to all fragment instead of writing out lots of times
+    // temporary data until database is implemented
 }

@@ -22,13 +22,13 @@ public class MainRoomsFragment extends Fragment {
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
             View view = inflater.inflate(R.layout.mainrooms, container, false);
 
-            // Set up RecyclerView
+            // recyclerview
             RecyclerView recyclerView = view.findViewById(R.id.bookingcardrecycler);
-            recyclerView.setLayoutManager(new LinearLayoutManager(requireContext())); // cards scroll vertically
+            recyclerView.setLayoutManager(new LinearLayoutManager(requireContext())); // requirecontext so it can use the fragment's context
 
-            // Load rooms and set up adapter
+            // Load rooms from roomdata
             List<Room> rooms = RoomData.getRooms();
-            RoomAdapter adapter = new RoomAdapter(rooms, room -> {
+            RoomAdapter adapter = new RoomAdapter(rooms, room -> { // See RoomAdapter. Gets data and passes it to openRoomDetails
                 openRoomDetails(room);
             });
 
@@ -36,7 +36,7 @@ public class MainRoomsFragment extends Fragment {
             return view;
     }
 
-    private void openRoomDetails(Room room) {
+    private void openRoomDetails(Room room) { // assigns values to roomdetails fragment
             Bundle args = new Bundle();
             args.putInt("roomImage", room.getImageResId());
             args.putString("roomName", room.getName());
@@ -45,12 +45,12 @@ public class MainRoomsFragment extends Fragment {
             args.putString("roomIncludes", room.getIncludes());
             args.putString("roomDescription", room.getDescription());
 
-//            RoomDetailsFragment detailsFragment = new RoomDetailsFragment();
-//            detailsFragment.setArguments(args);
-//
-//            getParentFragmentManager().beginTransaction()
-//                    .replace(R.id.fragmentContainer, detailsFragment)
-//                    .addToBackStack(null)
-//                    .commit();
+            RoomDetailsFragment detailsFragment = new RoomDetailsFragment(); // passes data to roomdetailsfragment
+            detailsFragment.setArguments(args);
+
+            getParentFragmentManager().beginTransaction()
+                    .replace(R.id.fragmentContainer, detailsFragment)
+                    .addToBackStack(null)
+                    .commit();
     }
 }

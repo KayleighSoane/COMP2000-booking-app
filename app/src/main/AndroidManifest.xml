@@ -71,11 +71,12 @@
 
     task checklist:
     Update layouts to include manager buttons & screens DONE
-    Requests page HALTED TO MAKE FRAGMENTS
-    Change activities into fragments
+    Requests page HALTED TO MAKE FRAGMENTS DONE
+    Change activities into fragments DONE
     Create login system & assign roles
     Implement hiding buttons & elements based on user role
     Check it works for each user role
+    Create database for rooms, bookings and requests
 
     CHANGES MADE TO INITIAL PLAN:
     changed booking slots to 30 min intervals

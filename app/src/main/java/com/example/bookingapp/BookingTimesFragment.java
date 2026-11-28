@@ -26,7 +26,7 @@ public class BookingTimesFragment extends Fragment {
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
         View view = inflater.inflate(R.layout.bookingtimes, container, false);
 
-        Bundle args = getArguments();
+        Bundle args = getArguments(); // get args from previous fragment - roomdetails
         int roomimage = args.getInt("roomImage", R.drawable.room1);
         String selectedDate = args.getString("selectedDate");
         String roomName = args.getString("roomName");
@@ -42,7 +42,7 @@ public class BookingTimesFragment extends Fragment {
         ImageButton backButton = view.findViewById(R.id.backbut);
         if (backButton != null) {
             backButton.setOnClickListener(v -> {
-                getParentFragmentManager().popBackStack();
+                getParentFragmentManager().popBackStack(); // go back to previous fragment if back button pressed
             });
         }
 
@@ -55,7 +55,7 @@ public class BookingTimesFragment extends Fragment {
         if (container == null) return;
 
         // set limits for booking slot times
-        int firstTime = 8; // = 8:00 start time
+        int firstTime = 8; // 8:00 start time
         int lastTime = 18; // 18:00 end time
 
         for (int hour = firstTime; hour < lastTime; hour++) { // for each hour

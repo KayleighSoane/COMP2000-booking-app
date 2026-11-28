@@ -49,7 +49,7 @@ public class RoomAdapter extends RecyclerView.Adapter<RoomAdapter.RoomViewHolder
         public RoomViewHolder(@NonNull View itemView, boolean isRequestsPage) {
             super(itemView); // super means the parent class
 
-            if (isRequestsPage) {
+            if (isRequestsPage) { // if requests page, only need room title and no.requests.
                 tvTitle = itemView.findViewById(R.id.reqroomtitle);
                 tvSubtitle = itemView.findViewById(R.id.reqcount);
             } else {
@@ -64,6 +64,7 @@ public class RoomAdapter extends RecyclerView.Adapter<RoomAdapter.RoomViewHolder
     // creates room card
     @NonNull
     @Override
+    // viewholder = room card
     public RoomViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
         int layoutId = isRequestsPage ? R.layout.templaterequestroom : R.layout.templateroomcard;
         // if requests page, use templaterequestroom, else use templateroomcard
@@ -79,7 +80,7 @@ public class RoomAdapter extends RecyclerView.Adapter<RoomAdapter.RoomViewHolder
         holder.tvTitle.setText(room.getName());
 
         if (isRequestsPage) {
-            holder.tvSubtitle.setText(room.getRequestCount() + " requests");
+            holder.tvSubtitle.setText(room.getRequestCount() + " requests"); // if requests page opened, show request count
         } else {
             if (holder.tvTypetitle != null) {
                 holder.tvTypetitle.setText(room.getType()); }

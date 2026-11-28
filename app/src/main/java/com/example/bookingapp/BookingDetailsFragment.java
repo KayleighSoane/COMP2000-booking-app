@@ -25,59 +25,70 @@ public class BookingDetailsFragment extends Fragment {
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
         View view = inflater.inflate(R.layout.bookingdetails, container, false);
 
-        Bundle args = getArguments();
+        Bundle args = getArguments(); // get data from previous fragment - mybookingsfragment
         int roomimage = args.getInt("roomImage", R.drawable.room1);
         String roomname = args.getString("roomName");
-        String roomdate = args.getString("roomDate");
-        String roomtime = args.getString("roomTime");
-        String roomstatus = args.getString("roomStatus");
+        String roomdate = args.getString("date");
+        String roomtime = args.getString("time");
+        String username = args.getString("username");
+        String roomstatus = args.getString("status");
 
         ImageView roomimageview = view.findViewById(R.id.imageView8);
         TextView roomnametext = view.findViewById(R.id.textView21);
         TextView roomdatetext = view.findViewById(R.id.textView22);
         TextView roomtimetext = view.findViewById(R.id.textView23);
+        TextView roomusernametext = view.findViewById(R.id.textView24);
         TextView roomstatustext = view.findViewById(R.id.textView25);
 
         if (roomimageview != null) { roomimageview.setImageResource(roomimage); }
         if (roomname != null) { roomnametext.setText(roomname); }
         if (roomdate != null) { roomdatetext.setText(roomdate); }
         if (roomtime != null) { roomtimetext.setText(roomtime); }
+        if (username != null) { roomusernametext.setText(username); }
         if (roomstatus != null) { roomstatustext.setText(roomstatus); }
 
         ImageButton backButton = view.findViewById(R.id.backbut2);
         if (backButton != null) {
             backButton.setOnClickListener(v -> {
-                getParentFragmentManager().popBackStack();
+                getParentFragmentManager().popBackStack(); // go back to previous fragment if back button pressed
+            });
+        }
+
+        Button btnCancelBooking = view.findViewById(R.id.button2);
+        if (btnCancelBooking != null) {
+            btnCancelBooking.setOnClickListener(v -> {
+                showCancelBottomSheet(roomname, username, roomdate, roomtime);
             });
         }
 
         return view;
-
     }
 
-    private void showCancelBottomSheet(String roomName, String date, String time) {
+    private void showCancelBottomSheet(String roomName, String username, String date, String time) {
         BottomSheetDialog bottomSheetDialog = new BottomSheetDialog(requireContext());
         View sheetview = getLayoutInflater().inflate(R.layout.cancel_bottomsheet, null); // inflate the bottom sheet
         bottomSheetDialog.setContentView(sheetview);
 
         if (bottomSheetDialog.getWindow() != null) {
             bottomSheetDialog.getWindow().findViewById(com.google.android.material.R.id.design_bottom_sheet)
-                    .setBackgroundResource(android.R.color.transparent); // ets background transparent instead of white
+                    .setBackgroundResource(android.R.color.transparent); // sets background transparent instead of white
         }
 
         TextView cancelroom = sheetview.findViewById(R.id.cancelroomname);
+        TextView cancelusername = sheetview.findViewById(R.id.cancelusername);
         TextView canceldate = sheetview.findViewById(R.id.canceldate);
         TextView canceltime = sheetview.findViewById(R.id.canceltime);
         Button cancelbutton = sheetview.findViewById(R.id.cancelbutton);
 
         if (cancelroom != null) { cancelroom.setText(roomName); }
+        if (cancelusername != null) { cancelusername.setText(username); }
         if (canceldate != null) { canceldate.setText(date); }
         if (canceltime != null) { canceltime.setText(time); }
 
         if(cancelbutton != null) {
             cancelbutton.setOnClickListener(v -> {
                 bottomSheetDialog.dismiss();
-                getParentFragmentManager().popBackStack(); // dismiss the bottom sheet and go back to previous fragment
+                getParentFragmentManager().popBackStack(); // booking slot will not disappear but will be taken back to my bookings page
             });
 
         }

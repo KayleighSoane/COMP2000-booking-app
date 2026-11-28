@@ -26,16 +26,18 @@ public class RoomDetailsFragment extends Fragment {
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
         View view = inflater.inflate(R.layout.roomdetails, container, false);
 
-        Bundle args = getArguments();
+        Bundle args = getArguments(); // loads data from mainroomsfragment
         int roomimage = args.getInt("roomImage", R.drawable.room1);
         String roomname = args.getString("roomName");
         String roomcapacity = args.getString("roomCapacity");
         String roomincludes = args.getString("roomIncludes");
-        // get variables set for each room in RoomMain
+
+        // find views
         ImageView roomimageview = view.findViewById(R.id.imageView7);
         TextView roomheader = view.findViewById(R.id.rtHeaderTitle);
         TextView roomcapacitytext = view.findViewById(R.id.textView15);
         TextView roomincludestext = view.findViewById(R.id.textView16);
+
         // put variables into views
         if (roomimageview != null) { roomimageview.setImageResource(roomimage); }
         if (roomname != null) { roomheader.setText(roomname); }
@@ -56,15 +58,15 @@ public class RoomDetailsFragment extends Fragment {
                 cal.set(year, month, dayOfMonth);
 
                 SimpleDateFormat formatter = new SimpleDateFormat("EEE d MMMM", Locale.getDefault()); // output date as day, number, month
-                String selectedDate = formatter.format(cal.getTime());
+                String selectedDate = formatter.format(cal.getTime()); // get date from calendar
 
                 Bundle timeArgs = new Bundle();
                 timeArgs.putInt("roomImage", roomimage);
-                timeArgs.putString("selectedDate", selectedDate); // date shows up in roomdateemployee at
+                timeArgs.putString("selectedDate", selectedDate);
                 timeArgs.putString("roomName", roomname != null ? roomname : "Room 1"); // ? = if roomname is not null, use it, otherwise use "Room 1"
 
                 BookingTimesFragment timesFragment = new BookingTimesFragment();
-                timesFragment.setArguments(timeArgs);
+                timesFragment.setArguments(timeArgs); // pass data to bookingtimes fragment
 
                 getParentFragmentManager().beginTransaction()
                         .replace(R.id.fragmentContainer, timesFragment)

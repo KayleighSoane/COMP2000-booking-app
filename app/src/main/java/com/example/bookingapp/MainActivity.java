@@ -30,7 +30,7 @@ public class MainActivity extends AppCompatActivity {
                     loadFragment(new MyBookingsFragment());
                     return true;
                 } else if (id == R.id.requests) {
-                    loadFragment(new RequestsPageFragment());
+                    loadFragment(new RequestRoomsFragment());
                     return true;
                 }
                 return false;
