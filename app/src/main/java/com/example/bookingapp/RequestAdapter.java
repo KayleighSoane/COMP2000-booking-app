@@ -14,14 +14,14 @@ import java.util.List;
 public class RequestAdapter extends RecyclerView.Adapter<RequestAdapter.RequestViewHolder> {
 
     public interface OnRequestActionListener {
-        void onAccept(Request request);
-        void onReject(Request request);
+        void onAccept(BookingDataModel request);
+        void onReject(BookingDataModel request);
     }
 
-    private final List<Request> requestList;
+    private final List<BookingDataModel> requestList;
     private final OnRequestActionListener requestActionListener;
 
-    public RequestAdapter(List<Request> requestList, OnRequestActionListener requestActionListener) {
+    public RequestAdapter(List<BookingDataModel> requestList, OnRequestActionListener requestActionListener) {
         this.requestList = requestList;
         this.requestActionListener = requestActionListener;
     }
@@ -41,7 +41,7 @@ public class RequestAdapter extends RecyclerView.Adapter<RequestAdapter.RequestV
             tvRoom = itemView.findViewById(R.id.reqroom);
             tvTime = itemView.findViewById(R.id.reqtime);
             btnAccept = itemView.findViewById(R.id.reqaccept);
-            btnReject = itemView.findViewById(R.id.redreject);
+            btnReject = itemView.findViewById(R.id.reqreject);
         }
     }
 
@@ -54,11 +54,11 @@ public class RequestAdapter extends RecyclerView.Adapter<RequestAdapter.RequestV
 
     @Override
     public void onBindViewHolder(@NonNull RequestViewHolder holder, int position) {
-        Request request = requestList.get(position);
-        holder.tvDate.setText(request.getDate());
-        holder.tvName.setText(request.getName());
-        holder.tvRoom.setText(request.getRoom());
-        holder.tvTime.setText(request.getTime());
+        BookingDataModel request = requestList.get(position);
+        holder.tvDate.setText(request.getBookingDate());
+        holder.tvName.setText(request.getUserFirstName() + " " + request.getUserLastName());
+        holder.tvRoom.setText(request.getRoomName());
+        holder.tvTime.setText(request.getBookingTime());
 
         holder.btnAccept.setOnClickListener(v -> requestActionListener.onAccept(request));
         holder.btnReject.setOnClickListener(v -> requestActionListener.onReject(request));

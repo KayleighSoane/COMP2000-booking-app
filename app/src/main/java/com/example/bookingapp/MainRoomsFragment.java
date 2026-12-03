@@ -26,9 +26,11 @@ public class MainRoomsFragment extends Fragment {
             RecyclerView recyclerView = view.findViewById(R.id.bookingcardrecycler);
             recyclerView.setLayoutManager(new LinearLayoutManager(requireContext())); // requirecontext so it can use the fragment's context
 
-            // Load rooms from roomdata
-            List<Room> rooms = RoomData.getRooms();
-            RoomAdapter adapter = new RoomAdapter(rooms, room -> { // See RoomAdapter. Gets data and passes it to openRoomDetails
+            // query database for rooms
+            DatabaseHelper db = new DatabaseHelper(requireContext());
+            List<RoomDataModel> rooms = db.getAllRooms();
+
+            RoomAdapter adapter = new RoomAdapter(rooms, room -> {
                 openRoomDetails(room);
             });
 
@@ -36,14 +38,9 @@ public class MainRoomsFragment extends Fragment {
             return view;
     }
 
-    private void openRoomDetails(Room room) { // assigns values to roomdetails fragment
+    private void openRoomDetails(RoomDataModel room) { // assigns values to roomdetails fragment
             Bundle args = new Bundle();
-            args.putInt("roomImage", room.getImageResId());
-            args.putString("roomName", room.getName());
-            args.putString("roomType", room.getType());
-            args.putString("roomCapacity", room.getCapacity());
-            args.putString("roomIncludes", room.getIncludes());
-            args.putString("roomDescription", room.getDescription());
+            args.putInt("roomId", room.getRoomId()); // only pass room id to roomdetailspage, get rest from database
 
             RoomDetailsFragment detailsFragment = new RoomDetailsFragment(); // passes data to roomdetailsfragment
             detailsFragment.setArguments(args);

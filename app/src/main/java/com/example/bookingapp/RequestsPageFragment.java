@@ -26,38 +26,41 @@ public class RequestsPageFragment extends Fragment {
         View view = inflater.inflate(R.layout.requestspage, container, false);
 
         Bundle args = getArguments(); // get room name from pressed room card in requestroomsfragment
-        String selectedRoomName = args.getString("roomName");
+        int roomId = (args != null) ? args.getInt("RoomId", 1) : 1; // get room id from pressed room card in requestroomsfragment
+
+        DatabaseHelper db = new DatabaseHelper(requireContext());
+        RoomDataModel room = db.getRoomById(roomId);
 
         TextView tvRoomHeader = view.findViewById(R.id.tvSelectedRoom);
-        if (tvRoomHeader != null) {
-            tvRoomHeader.setText(selectedRoomName);
-        }
+        if (tvRoomHeader != null) { tvRoomHeader.setText(room.getRoomName()); } // set room name to header)
 
         RecyclerView recyclerView = view.findViewById(R.id.reqrecyclerView);
         recyclerView.setLayoutManager(new LinearLayoutManager(requireContext())); // requirecontext so it can use the fragment's context
 
-        List<Request> requests = getRequests(selectedRoomName);
-        RequestAdapter adapter = new RequestAdapter(requests, new RequestAdapter.OnRequestActionListener() {
-            @Override
-            public void onAccept(Request request) {
-                Toast.makeText(requireContext(), "Request accepted: " + request.getName(), Toast.LENGTH_SHORT).show();
-            }
+        refreshRequests(recyclerView, db, roomId);
 
-            @Override
-            public void onReject(Request request) {
-                Toast.makeText(requireContext(), "Request rejected: " + request.getName(), Toast.LENGTH_SHORT).show();
-            }
-        });
-
-        recyclerView.setAdapter(adapter); // binds adapter to recycler view so android can render the cards
         return view;
     }
 
-    private List<Request> getRequests (String roomName){ // temporary request data for testing
-        List<Request> list = new ArrayList<>();
-        list.add(new Request("Tue 3 November", "Kayleigh Soane", roomName, "08:00 - 08:45"));
-        list.add(new Request("Tue 3 November", "John Smith", roomName, "08:45 - 09:30"));
-        return list;
+    private void refreshRequests(RecyclerView recyclerView, DatabaseHelper db, int roomId) {
+        List<BookingDataModel> requests = db.getRequestsForRoom(roomId);
+        RequestAdapter adapter = new RequestAdapter(requests, new RequestAdapter.OnRequestActionListener() {
+            @Override
+            public void onAccept(BookingDataModel booking) {
+                db.updateBookingStatus(booking.getBookingId(), "Approved");
+                Toast.makeText(requireContext(), "Request approved", Toast.LENGTH_SHORT).show();
+                refreshRequests(recyclerView, db, roomId);
+            }
+
+            @Override
+            public void onReject(BookingDataModel booking) {
+                db.updateBookingStatus(booking.getBookingId(), "Rejected");
+                Toast.makeText(requireContext(), "Request rejected ", Toast.LENGTH_SHORT).show();
+                refreshRequests(recyclerView, db, roomId);
+            }
+        });
+
+        recyclerView.setAdapter(adapter);
     }
 
 }

@@ -1,0 +1,233 @@
+package com.example.bookingapp;
+
+import android.content.ContentValues;
+import android.content.Context;
+import android.database.Cursor;
+import android.database.sqlite.SQLiteDatabase;
+import android.database.sqlite.SQLiteOpenHelper;
+
+import androidx.annotation.Nullable;
+
+import java.util.ArrayList;
+import java.util.List;
+
+public class DatabaseHelper extends SQLiteOpenHelper {
+
+    private static final String DATABASE_NAME = "booking_app.db";
+    private static final int DATABASE_VERSION = 1; // change when database changes
+
+    private static final String TABLE_ROOMS = "rooms";
+    private final String TABLE_BOOKINGS = "bookings";
+
+    public DatabaseHelper(@Nullable Context context) { // nullable so it can be used in fragments
+        super(context, DATABASE_NAME, null, DATABASE_VERSION);
+    }
+
+    @Override
+    public void onCreate(SQLiteDatabase db) {
+        String createRoomsTable = "CREATE TABLE " + TABLE_ROOMS + " (" +
+                "room_id INTEGER PRIMARY KEY AUTOINCREMENT, " +
+                "name TEXT, type TEXT, capacity TEXT, includes TEXT, description TEXT, image INTEGER, request_count INTEGER)";
+        db.execSQL(createRoomsTable);
+
+        String createBookingsTable = "CREATE TABLE " + TABLE_BOOKINGS + " (" +
+                "booking_id INTEGER PRIMARY KEY AUTOINCREMENT, " +
+                "room_id INTEGER, image INTEGER, user_firstname TEXT, user_lastname TEXT, date TEXT, time TEXT, reason TEXT, status TEXT)";
+        db.execSQL(createBookingsTable);
+
+        insertInitialRooms(db);
+    }
+
+    @Override
+    public void onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion) { // triggered when database version changes - if database updated, change the version number
+        db.execSQL("DROP TABLE IF EXISTS " + TABLE_ROOMS);
+        db.execSQL("DROP TABLE IF EXISTS " + TABLE_BOOKINGS);
+        onCreate(db);
+    }
+
+
+
+    // ------------- ROOM TABLE -------------
+
+    // populate rooms
+    public List<RoomDataModel> getAllRooms() {
+        List<RoomDataModel> roomList = new ArrayList<>();
+        SQLiteDatabase db = this.getReadableDatabase();
+        Cursor cursor = db.rawQuery("SELECT * FROM " + TABLE_ROOMS, null);
+
+            if (cursor.moveToFirst()) {
+                do {
+                    RoomDataModel room = new RoomDataModel(
+                            cursor.getInt(0), // roomid
+                            cursor.getString(1), // roomname
+                            cursor.getString(2), // etc, table columns
+                            cursor.getString(3),
+                            cursor.getString(4),
+                            cursor.getString(5),
+                            cursor.getInt(6),
+                            cursor.getInt(7)
+                    );
+                    roomList.add(room);
+                } while (cursor.moveToNext());
+            }
+            cursor.close();
+            return roomList;
+    }
+
+    // defined rooms
+    private void insertInitialRooms(SQLiteDatabase db) {
+        insertRoomHelper(db, "Room 1", "Meeting Room", "4", "Whiteboard, monitor", "Suitable for one-to-one meetings, interviews and small team discussions.", R.drawable.room1); // no static request count
+        insertRoomHelper(db, "Room 2", "Meeting Room", "6", "Whiteboard, presentation screen", "Suitable for brainstorming sessions and project meetings.", R.drawable.room2);
+        insertRoomHelper(db, "Room 3", "Meeting Room", "8", "Video-conferencing, large display screen", "Suitable for regular team meetings and remote collaboration.", R.drawable.room3);
+        insertRoomHelper(db, "Room 4", "Meeting Room", "10", "Presentation equipment, video-conferencing, whiteboard", "Suitable for departmental meetings and client presentations.", R.drawable.room4);
+        insertRoomHelper(db, "Room 5", "Meeting Room", "12", "Whiteboard, monitor, projector", "Suitable for low-scale departmental meetings and client presentations.", R.drawable.room5);
+        insertRoomHelper(db, "Room 6", "Seminar Room", "35", "Projector, sound system", "Suitable for workshops, training sessions and presentations.", R.drawable.room6);
+        insertRoomHelper(db, "Room 7", "Seminar Room", "50", "AV equipment, presentation facilities", "Suitable for large presentations, staff briefings and training events.", R.drawable.room7);
+    }
+
+    // insert defined rooms into table
+    private void insertRoomHelper(SQLiteDatabase db, String name, String type, String capacity, String includes, String description, int image) {
+        ContentValues cv = new ContentValues();
+        cv.put("name", name);
+        cv.put("type", type);
+        cv.put("capacity", capacity);
+        cv.put("includes", includes);
+        cv.put("description", description);
+        cv.put("image", image);
+        cv.put("request_count", 0);
+        db.insert(TABLE_ROOMS, null, cv);
+    }
+
+    // get room by id (for each user)
+    public RoomDataModel getRoomById(int roomId) {
+        SQLiteDatabase db = this.getReadableDatabase();
+        Cursor cursor = db.rawQuery("SELECT * FROM " + TABLE_ROOMS + " WHERE room_id = ?", new String[]{String.valueOf(roomId)});
+        RoomDataModel room = null; // default value
+
+        if (cursor.moveToFirst()) {
+            room = new RoomDataModel(
+                    cursor.getInt(0), // roomid
+                    cursor.getString(1), // roomname
+                    cursor.getString(2), // etc, table columns
+                    cursor.getString(3),
+                    cursor.getString(4),
+                    cursor.getString(5),
+                    cursor.getInt(6),
+                    cursor.getInt(7)
+            );
+        }
+        cursor.close();
+        return room;
+    }
+
+    // get requests for a room
+    public List<BookingDataModel> getRequestsForRoom(int roomId) {
+        List<BookingDataModel> requestList = new ArrayList<>();
+        SQLiteDatabase db = this.getReadableDatabase();
+        Cursor cursor = db.rawQuery("SELECT * FROM " + TABLE_BOOKINGS + " WHERE room_id = ? AND status = ?", new String[]{String.valueOf(roomId), "Pending"});
+
+        if (cursor.moveToFirst()) {
+            do {
+                BookingDataModel request = new BookingDataModel(
+                        cursor.getInt(0), // bookingid
+                        cursor.getInt(1), // roomid
+                        cursor.getString(2), // roomname
+                        cursor.getInt(3), // image
+                        cursor.getInt(4), // userid
+                        cursor.getString(5), // userfirstname
+                        cursor.getString(6), // userlastname
+                        cursor.getString(7), // date
+                        cursor.getString(8), // time
+                        cursor.getString(9), // reason
+                        cursor.getString(10) // status
+                );
+                requestList.add(request);
+            } while (cursor.moveToNext());
+        }
+        cursor.close();
+        return requestList;
+    }
+
+
+
+
+    // ------------- BOOKING TABLE -------------
+
+    // add booking to table
+    public long insertBooking(BookingDataModel booking) {
+        SQLiteDatabase db = this.getWritableDatabase();
+        ContentValues cv = new ContentValues();
+
+        cv.put("booking_id", booking.getBookingId());
+        cv.put("room_id", booking.getRoomId());
+        cv.put("room_name", booking.getRoomName());
+        cv.put("image", booking.getRoomImage());
+        cv.put("user_id", booking.getUserId());
+        cv.put("user_firstname", booking.getUserFirstName());
+        cv.put("user_lastname", booking.getUserLastName());
+        cv.put("date", booking.getBookingDate());
+        cv.put("time", booking.getBookingTime());
+        cv.put("reason", booking.getBookingReason());
+        cv.put("status", booking.getBookingStatus());
+
+        return db.insert(TABLE_BOOKINGS, null, cv);
+    }
+
+    public List<BookingDataModel> getUserBookings(String userId) {
+        List<BookingDataModel> list = new ArrayList<>();
+        SQLiteDatabase db = this.getReadableDatabase();
+        Cursor cursor = db.rawQuery("SELECT * FROM " + TABLE_BOOKINGS + " WHERE user_id = ?", new String[]{userId});
+
+        if (cursor.moveToFirst()) {
+            do {
+                BookingDataModel booking = new BookingDataModel(
+                        cursor.getInt(0), // bookingid
+                        cursor.getInt(1), // roomid
+                        cursor.getString(2), // roomname
+                        cursor.getInt(3), // image
+                        cursor.getInt(4), // userid
+                        cursor.getString(5), // userfirstname
+                        cursor.getString(6), // userlastname
+                        cursor.getString(7), // date
+                        cursor.getString(8), // time
+                        cursor.getString(9), // reason
+                        cursor.getString(10) // status
+                );
+                list.add(booking);
+            } while (cursor.moveToNext());
+        }
+        cursor.close();
+        return list;
+    }
+
+    public void updateBookingStatus(int bookingId, String newStatus) {
+        SQLiteDatabase db = this.getWritableDatabase();
+        ContentValues cv = new ContentValues();
+        cv.put("status", newStatus);
+        db.update(TABLE_BOOKINGS, cv, "booking_id = ?", new String[]{String.valueOf(bookingId)});
+    }
+
+    public BookingDataModel getBookingById(int bookingId) { // vide booking details in bookingdetailsfragment
+        SQLiteDatabase db = this.getReadableDatabase();
+        Cursor cursor = db.rawQuery("SELECT * FROM " + TABLE_BOOKINGS + " WHERE booking_id = ?", new String[]{String.valueOf(bookingId)});
+        BookingDataModel booking = null; // default value
+
+        if (cursor.moveToFirst()) {
+            booking = new BookingDataModel(
+                    cursor.getInt(0), // bookingid
+                    cursor.getInt(1), // roomid
+                    cursor.getString(2), // roomname
+                    cursor.getInt(3), // image
+                    cursor.getInt(4), // userid
+                    cursor.getString(5), // userfirstname
+                    cursor.getString(6), // userlastname
+                    cursor.getString(7), // date
+                    cursor.getString(8), // time
+                    cursor.getString(9), // reason
+                    cursor.getString(10) // status
+            );
+        }
+        cursor.close();
+        return booking;
+    }
+}

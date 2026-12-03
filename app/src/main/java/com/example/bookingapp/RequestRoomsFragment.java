@@ -25,22 +25,20 @@ public class RequestRoomsFragment extends Fragment {
         RecyclerView recyclerView = view.findViewById(R.id.reqrecyclerView);
         recyclerView.setLayoutManager(new GridLayoutManager(requireContext(), 2)); // sets 2 columns
 
-        List<Room> roomRequests = RoomData.getRooms();
-        RoomAdapter adapter = new RoomAdapter(roomRequests, true, this::requestRooms); // uses room adapter class where requests page is true
+        DatabaseHelper db = new DatabaseHelper(requireContext());
+        List<RoomDataModel> roomRequests = db.getAllRooms();
+
+        RoomAdapter adapter = new RoomAdapter(roomRequests, true, room -> {
+            requestRooms(room);
+        });
 
         recyclerView.setAdapter(adapter); // binds adapter to recycler view so android can render the cards
         return view;
     }
 
-    private void requestRooms(Room room) {
+    private void requestRooms(RoomDataModel room) {
             Bundle args = new Bundle();
-            args.putInt("roomImage", room.getImageResId());
-            args.putString("roomName", room.getName());
-            args.putString("roomType", room.getType());
-            args.putString("roomCapacity", room.getCapacity());
-            args.putString("roomIncludes", room.getIncludes());
-            args.putString("roomDescription", room.getDescription());
-            args.putInt("roomRequestCount", room.getRequestCount());
+            args.putInt("roomId", room.getRoomId()); // only pass room id to requests page, get rest from database
 
             RequestsPageFragment detailsFragment = new RequestsPageFragment();
             detailsFragment.setArguments(args); // send data to requestspagefragment / go to requestspage fragment

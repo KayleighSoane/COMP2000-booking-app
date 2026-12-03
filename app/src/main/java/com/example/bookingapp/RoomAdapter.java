@@ -14,10 +14,10 @@ import java.util.List;
 public class RoomAdapter extends RecyclerView.Adapter<RoomAdapter.RoomViewHolder> {
 
     public interface OnRoomClickListener {
-        void onRoomClick(Room room);
+        void onRoomClick(RoomDataModel room);
     } // when a card is tapped, method is triggered
 
-    private final List<Room> roomList; // declares variable to hold all rooms in a list. defined in RoomMain.java
+    private final List<RoomDataModel> roomList; // declares variable to hold all rooms in a list. defined in RoomMain.java
     private final OnRoomClickListener clickListener; // action to take when room is tapped
     private final boolean isRequestsPage; // determine whether to show request count
 
@@ -26,14 +26,14 @@ public class RoomAdapter extends RecyclerView.Adapter<RoomAdapter.RoomViewHolder
     // click listener is taken from RoomMain.java and stored in clickListener
 
     // constructor for requests page
-    public RoomAdapter(List<Room> roomList, boolean isRequestsPage, OnRoomClickListener clickListener) {
+    public RoomAdapter(List<RoomDataModel> roomList, boolean isRequestsPage, OnRoomClickListener clickListener) {
         this.roomList = roomList;
         this.isRequestsPage = isRequestsPage; // set to true
         this.clickListener = clickListener;
     }
 
     //alternative constructor for when not requests page
-    public RoomAdapter(List<Room> roomList, OnRoomClickListener clickListener) {
+    public RoomAdapter(List<RoomDataModel> roomList, OnRoomClickListener clickListener) {
         this.roomList = roomList;
         this.isRequestsPage = false;
         this.clickListener = clickListener;
@@ -76,16 +76,16 @@ public class RoomAdapter extends RecyclerView.Adapter<RoomAdapter.RoomViewHolder
 
     @Override // binds data to room cards
     public void onBindViewHolder(@NonNull RoomViewHolder holder, int position) {
-        Room room = roomList.get(position);
-        holder.tvTitle.setText(room.getName());
+        RoomDataModel room = roomList.get(position);
+        holder.tvTitle.setText(room.getRoomName());
 
         if (isRequestsPage) {
-            holder.tvSubtitle.setText(room.getRequestCount() + " requests"); // if requests page opened, show request count
+            holder.tvSubtitle.setText(room.getRoomRequestCount() + " requests"); // if requests page opened, show request count
         } else {
             if (holder.tvTypetitle != null) {
-                holder.tvTypetitle.setText(room.getType()); }
-            holder.tvSubtitle.setText("Capacity: " + room.getCapacity());
-            holder.imageView.setImageResource(room.getImageResId());
+                holder.tvTypetitle.setText(room.getRoomType()); }
+            holder.tvSubtitle.setText("Capacity: " + room.getRoomCapacity());
+            holder.imageView.setImageResource(room.getRoomImage());
         }
         holder.itemView.setOnClickListener(v -> clickListener.onRoomClick(room));
     }

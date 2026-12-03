@@ -13,13 +13,13 @@ import java.util.List;
 public class BookingAdapter extends RecyclerView.Adapter<BookingAdapter.BookingViewHolder> {
 
     public interface OnBookingClickListener {
-        void onBookingClick(Booking booking);
+        void onBookingClick(BookingDataModel booking);
     }
 
-    private final List<Booking> bookingList;
+    private final List<BookingDataModel> bookingList;
     private final OnBookingClickListener clickListener;
 
-    public BookingAdapter(List<Booking> bookingList, OnBookingClickListener clickListener) {
+    public BookingAdapter(List<BookingDataModel> bookingList, OnBookingClickListener clickListener) {
         this.bookingList = bookingList;
         this.clickListener = clickListener;
     }
@@ -41,18 +41,20 @@ public class BookingAdapter extends RecyclerView.Adapter<BookingAdapter.BookingV
 
     @NonNull
     @Override
+    // create cards
     public BookingViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
         View view = LayoutInflater.from(parent.getContext()).inflate(R.layout.templatebookingcard, parent, false);
         return new BookingViewHolder(view);
     }
 
     @Override
+    // bind data to cards
     public void onBindViewHolder(@NonNull BookingViewHolder holder, int position) {
-        Booking booking = bookingList.get(position);
+        BookingDataModel booking = bookingList.get(position);
         holder.tvRoom.setText(booking.getRoomName());
-        holder.tvDate.setText(booking.getDate());
-        holder.tvTime.setText(booking.getTime());
-        holder.tvStatus.setText(booking.getStatus());
+        holder.tvDate.setText(booking.getBookingDate());
+        holder.tvTime.setText(booking.getBookingTime());
+        holder.tvStatus.setText(booking.getBookingStatus());
 
         holder.itemView.setOnClickListener(v -> clickListener.onBookingClick(booking));
     }

@@ -1,7 +1,6 @@
 package com.example.bookingapp;
 
 import android.os.Bundle;
-import android.content.Intent;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -26,23 +25,25 @@ public class RoomDetailsFragment extends Fragment {
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
         View view = inflater.inflate(R.layout.roomdetails, container, false);
 
-        Bundle args = getArguments(); // loads data from mainroomsfragment
-        int roomimage = args.getInt("roomImage", R.drawable.room1);
-        String roomname = args.getString("roomName");
-        String roomcapacity = args.getString("roomCapacity");
-        String roomincludes = args.getString("roomIncludes");
+        Bundle args = getArguments(); // loads id from mainroomsfragment
+        int roomId = (args != null) ? args.getInt("roomId", 1) : 1; // get roomid from mainroomsfragment
+
+        DatabaseHelper db = new DatabaseHelper(requireContext());
+        RoomDataModel room = db.getRoomById(roomId);
 
         // find views
-        ImageView roomimageview = view.findViewById(R.id.imageView7);
+        ImageView roomimage = view.findViewById(R.id.imageView7);
         TextView roomheader = view.findViewById(R.id.rtHeaderTitle);
-        TextView roomcapacitytext = view.findViewById(R.id.textView15);
-        TextView roomincludestext = view.findViewById(R.id.textView16);
+        TextView roomcapacity = view.findViewById(R.id.textView15);
+        TextView roomincludes = view.findViewById(R.id.textView16);
 
         // put variables into views
-        if (roomimageview != null) { roomimageview.setImageResource(roomimage); }
-        if (roomname != null) { roomheader.setText(roomname); }
-        if (roomcapacity != null) { roomcapacitytext.setText(String.valueOf(roomcapacity)); }
-        if (roomincludes != null) { roomincludestext.setText(roomincludes); }
+        if (room != null) {
+            if (roomimage != null) { roomimage.setImageResource(room.getRoomImage()); }
+            if (roomheader != null) { roomheader.setText(room.getRoomName()); }
+            if (roomcapacity != null) { roomcapacity.setText(String.valueOf(room.getRoomCapacity())); }
+            if (roomincludes != null) { roomincludes.setText(room.getRoomIncludes()); }
+        }
 
         ImageButton backButton = view.findViewById(R.id.backbtn);
         if (backButton != null) {
@@ -52,7 +53,6 @@ public class RoomDetailsFragment extends Fragment {
         }
 
         CalendarView calendarView = view.findViewById(R.id.calendarView);
-
         calendarView.setOnDateChangeListener ((view1, year, month, dayOfMonth) -> {
                 Calendar cal = Calendar.getInstance();
                 cal.set(year, month, dayOfMonth);
@@ -61,12 +61,11 @@ public class RoomDetailsFragment extends Fragment {
                 String selectedDate = formatter.format(cal.getTime()); // get date from calendar
 
                 Bundle timeArgs = new Bundle();
-                timeArgs.putInt("roomImage", roomimage);
+                timeArgs.putInt("roomId", roomId); // pass roomid to bookingtimes fragment
                 timeArgs.putString("selectedDate", selectedDate);
-                timeArgs.putString("roomName", roomname != null ? roomname : "Room 1"); // ? = if roomname is not null, use it, otherwise use "Room 1"
 
-                BookingTimesFragment timesFragment = new BookingTimesFragment();
-                timesFragment.setArguments(timeArgs); // pass data to bookingtimes fragment
+                RoomTimesFragment timesFragment = new RoomTimesFragment();
+                timesFragment.setArguments(timeArgs); // pass calendar data to bookingtimes fragment
 
                 getParentFragmentManager().beginTransaction()
                         .replace(R.id.fragmentContainer, timesFragment)

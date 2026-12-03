@@ -1,6 +1,5 @@
 package com.example.bookingapp;
 
-import android.content.Intent;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -9,6 +8,7 @@ import android.widget.Button;
 import android.widget.ImageButton;
 import android.widget.ImageView;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -26,26 +26,26 @@ public class BookingDetailsFragment extends Fragment {
         View view = inflater.inflate(R.layout.bookingdetails, container, false);
 
         Bundle args = getArguments(); // get data from previous fragment - mybookingsfragment
-        int roomimage = args.getInt("roomImage", R.drawable.room1);
-        String roomname = args.getString("roomName");
-        String roomdate = args.getString("date");
-        String roomtime = args.getString("time");
-        String username = args.getString("username");
-        String roomstatus = args.getString("status");
+        int bookingId = (args != null) ? args.getInt("bookingId", 1) : 1; // get roomid from mybookingsfragment
+
+        DatabaseHelper db = new DatabaseHelper(requireContext());
+        BookingDataModel booking = db.getBookingById(bookingId);
 
         ImageView roomimageview = view.findViewById(R.id.imageView8);
-        TextView roomnametext = view.findViewById(R.id.textView21);
-        TextView roomdatetext = view.findViewById(R.id.textView22);
-        TextView roomtimetext = view.findViewById(R.id.textView23);
-        TextView roomusernametext = view.findViewById(R.id.textView24);
-        TextView roomstatustext = view.findViewById(R.id.textView25);
+        TextView bookingname = view.findViewById(R.id.roomheader);
+        TextView bookingdate = view.findViewById(R.id.dateinput);
+        TextView bookingtime = view.findViewById(R.id.timeinput);
+        TextView bookinguser = view.findViewById(R.id.userinput);
+        TextView bookingstatus = view.findViewById(R.id.statusinput);
 
-        if (roomimageview != null) { roomimageview.setImageResource(roomimage); }
-        if (roomname != null) { roomnametext.setText(roomname); }
-        if (roomdate != null) { roomdatetext.setText(roomdate); }
-        if (roomtime != null) { roomtimetext.setText(roomtime); }
-        if (username != null) { roomusernametext.setText(username); }
-        if (roomstatus != null) { roomstatustext.setText(roomstatus); }
+        if (booking != null) {
+            if (roomimageview != null) { roomimageview.setImageResource(booking.getRoomImage()); }
+            if (bookingname != null) { bookingname.setText(booking.getRoomName()); }
+            if (bookingdate != null) { bookingdate.setText(booking.getBookingDate()); }
+            if (bookingtime != null) { bookingtime.setText(booking.getBookingTime()); }
+            if (bookinguser != null) { bookinguser.setText(booking.getUserFirstName() + " " + booking.getUserLastName()); }
+            if (bookingstatus != null) { bookingstatus.setText(booking.getBookingStatus()); }
+        }
 
         ImageButton backButton = view.findViewById(R.id.backbut2);
         if (backButton != null) {
@@ -57,14 +57,14 @@ public class BookingDetailsFragment extends Fragment {
         Button btnCancelBooking = view.findViewById(R.id.button2);
         if (btnCancelBooking != null) {
             btnCancelBooking.setOnClickListener(v -> {
-                showCancelBottomSheet(roomname, username, roomdate, roomtime);
+                showCancelBottomSheet(booking, db);
             });
         }
 
         return view;
     }
 
-    private void showCancelBottomSheet(String roomName, String username, String date, String time) {
+    private void showCancelBottomSheet(BookingDataModel booking, DatabaseHelper db) {
         BottomSheetDialog bottomSheetDialog = new BottomSheetDialog(requireContext());
         View sheetview = getLayoutInflater().inflate(R.layout.cancel_bottomsheet, null); // inflate the bottom sheet
         bottomSheetDialog.setContentView(sheetview);
@@ -80,15 +80,18 @@ public class BookingDetailsFragment extends Fragment {
         TextView canceltime = sheetview.findViewById(R.id.canceltime);
         Button cancelbutton = sheetview.findViewById(R.id.cancelbutton);
 
-        if (cancelroom != null) { cancelroom.setText(roomName); }
-        if (cancelusername != null) { cancelusername.setText(username); }
-        if (canceldate != null) { canceldate.setText(date); }
-        if (canceltime != null) { canceltime.setText(time); }
+        if (cancelroom != null) { cancelroom.setText(booking.getRoomName()); }
+        if (cancelusername != null) { cancelusername.setText(booking.getUserFirstName() + " " + booking.getUserLastName()); }
+        if (canceldate != null) { canceldate.setText(booking.getBookingDate()); }
+        if (canceltime != null) { canceltime.setText(booking.getBookingTime()); }
 
         if(cancelbutton != null) {
             cancelbutton.setOnClickListener(v -> {
-                bottomSheetDialog.dismiss();
-                getParentFragmentManager().popBackStack(); // booking slot will not disappear but will be taken back to my bookings page
+                db.updateBookingStatus(booking.getBookingId(), "Cancelled"); // update booking status to cancelled
+                Toast.makeText(requireContext(), "Booking cancelled", Toast.LENGTH_SHORT).show();
+
+                bottomSheetDialog.dismiss(); // dismiss bottom sheet
+                getParentFragmentManager().popBackStack(); // go back to previous fragment
             });
 
         }

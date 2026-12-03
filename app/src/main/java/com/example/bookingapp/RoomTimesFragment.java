@@ -1,7 +1,6 @@
 package com.example.bookingapp;
 
 import android.os.Bundle;
-import android.content.Intent;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -17,27 +16,31 @@ import com.google.android.material.chip.Chip;
 
 import java.util.Locale;
 
-public class BookingTimesFragment extends Fragment {
+public class RoomTimesFragment extends Fragment {
 
-    public BookingTimesFragment() {} // empty constructor required for fragment
+    public RoomTimesFragment() {} // empty constructor required for fragment
 
     @Nullable
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
-        View view = inflater.inflate(R.layout.bookingtimes, container, false);
+        View view = inflater.inflate(R.layout.roomtimes, container, false);
 
         Bundle args = getArguments(); // get args from previous fragment - roomdetails
-        int roomimage = args.getInt("roomImage", R.drawable.room1);
-        String selectedDate = args.getString("selectedDate");
-        String roomName = args.getString("roomName");
+        int roomId = (args != null) ? args.getInt("roomId", 1) : 1; // if args is null, set roomId to 1
+        String selectedDate = (args != null) ? args.getString("selectedDate") : null; // if args is null, set selectedDate to null
+
+        DatabaseHelper db = new DatabaseHelper(requireContext());
+        RoomDataModel room = db.getRoomById(roomId);
 
         ImageView roomimageview = view.findViewById(R.id.imageView9);
         TextView date = view.findViewById(R.id.tvSelectedDate);
-        TextView header = view.findViewById(R.id.rdeHeaderTitle);
+        TextView roomheader = view.findViewById(R.id.rdeHeaderTitle);
 
-        if (roomimageview != null) { roomimageview.setImageResource(roomimage); } // roomimageview.setImageResource(roomimageview)
-        if (selectedDate != null) { date.setText(selectedDate); }
-        if (roomName != null) { header.setText(roomName); }
+        if (room != null) {
+            if (roomimageview != null) { roomimageview.setImageResource(room.getRoomImage()); } // roomimageview.setImageResource(roomimageview)
+            if (roomheader != null) { roomheader.setText(room.getRoomName()); }
+        }
+        if (selectedDate != null && date != null) date.setText(selectedDate); // date chosen from calendar on previous page
 
         ImageButton backButton = view.findViewById(R.id.backbut);
         if (backButton != null) {

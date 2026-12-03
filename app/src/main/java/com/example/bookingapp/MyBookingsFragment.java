@@ -28,32 +28,20 @@ public class MyBookingsFragment extends Fragment {
         RecyclerView recyclerView = view.findViewById(R.id.mybookingsrecycler);
         recyclerView.setLayoutManager(new LinearLayoutManager(requireContext()));
 
-        List<Booking> myBookings = getMyBookings(); // get temporary booking data from below
+        DatabaseHelper db = new DatabaseHelper(requireContext());
+        List<BookingDataModel> myBookings = db.getUserBookings("1");
         BookingAdapter adapter = new BookingAdapter(myBookings, booking -> { // See BookingAdapter. Gets data and passes it to openBookingDetails
-            openBookingDetails(booking.getRoomName(), booking.getDate(), booking.getTime(), booking.getStatus(), R.drawable.room1);
-        }); // openBookingDetails is below
+            openBookingDetails(booking);
+        });
 
         recyclerView.setAdapter(adapter);
         return view;
     }
 
-    private List<Booking> getMyBookings() { // temporary booking data for testing
-        List<Booking> list = new ArrayList<>();
-        list.add(new Booking("Room 1", "Tue 3 November", "08:00 - 08:45", "Accepted"));
-        list.add(new Booking("Room 2", "Tue 3 November", "08:45 - 09:30", "Accepted"));
-        return list;
-    }
-
-
     // passes values from roomdata to bookingdetailsfragment
-    private void openBookingDetails(String roomName, String date, String time, String status, int imageResId) {
+    private void openBookingDetails(BookingDataModel booking) {
         Bundle args = new Bundle();
-        args.putString("roomName", roomName);
-        args.putString("date", date);
-        args.putString("time", time);
-        args.putString("username", "Kayleigh Soane");
-        args.putString("status", status);
-        args.putInt("imageResId", imageResId); // string
+        args.putInt("bookingId", booking.getBookingId()); // pass bookingid to bookingdetails fragment
 
         BookingDetailsFragment detailsFragment = new BookingDetailsFragment();
         detailsFragment.setArguments(args); // pass data to bookingdetails fragment
