@@ -26,7 +26,7 @@ public class RequestsPageFragment extends Fragment {
         View view = inflater.inflate(R.layout.requestspage, container, false);
 
         Bundle args = getArguments(); // get room name from pressed room card in requestroomsfragment
-        int roomId = (args != null) ? args.getInt("RoomId", 1) : 1; // get room id from pressed room card in requestroomsfragment
+        int roomId = (args != null) ? args.getInt("roomId", 1) : 1; // get room id from pressed room card in requestroomsfragment
 
         DatabaseHelper db = new DatabaseHelper(requireContext());
         RoomDataModel room = db.getRoomById(roomId);

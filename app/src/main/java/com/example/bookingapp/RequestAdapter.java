@@ -31,6 +31,7 @@ public class RequestAdapter extends RecyclerView.Adapter<RequestAdapter.RequestV
         TextView tvName;
         TextView tvRoom;
         TextView tvTime;
+        TextView tvReason;
         Button btnAccept;
         Button btnReject;
 
@@ -40,6 +41,7 @@ public class RequestAdapter extends RecyclerView.Adapter<RequestAdapter.RequestV
             tvName = itemView.findViewById(R.id.reqname);
             tvRoom = itemView.findViewById(R.id.reqroom);
             tvTime = itemView.findViewById(R.id.reqtime);
+            tvReason = itemView.findViewById(R.id.reqreason);
             btnAccept = itemView.findViewById(R.id.reqaccept);
             btnReject = itemView.findViewById(R.id.reqreject);
         }
@@ -59,6 +61,7 @@ public class RequestAdapter extends RecyclerView.Adapter<RequestAdapter.RequestV
         holder.tvName.setText(request.getUserFirstName() + " " + request.getUserLastName());
         holder.tvRoom.setText(request.getRoomName());
         holder.tvTime.setText(request.getBookingTime());
+        holder.tvReason.setText("Reason: " + request.getBookingReason());
 
         holder.btnAccept.setOnClickListener(v -> requestActionListener.onAccept(request));
         holder.btnReject.setOnClickListener(v -> requestActionListener.onReject(request));

@@ -90,7 +90,7 @@
             android:padding="5dp"
             android:paddingStart="16dp"
             android:text="Date"
-            android:textSize="20sp" />
+            android:textSize="16sp" />
 
         <TextView
             android:id="@+id/timeheader"
@@ -110,7 +110,7 @@
             android:padding="5dp"
             android:paddingStart="16dp"
             android:text="Time"
-            android:textSize="20sp" />
+            android:textSize="16sp" />
 
         <TextView
             android:id="@+id/userheader"
@@ -130,7 +130,27 @@
             android:padding="5dp"
             android:paddingStart="16dp"
             android:text="Kayleigh Soane"
-            android:textSize="20sp" />
+            android:textSize="16sp" />
+
+        <TextView
+            android:id="@+id/reasonheader"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingStart="16dp"
+            android:paddingEnd="10dp"
+            android:text="REASON:"
+            android:textSize="18sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/reasoninput"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="15dp"
+            android:padding="5dp"
+            android:paddingStart="16dp"
+            android:text="Meeting"
+            android:textSize="16sp" />
 
         <TextView
             android:id="@+id/statusheader"
@@ -149,7 +169,7 @@
             android:padding="5dp"
             android:paddingStart="16dp"
             android:text="Status"
-            android:textSize="20sp" />
+            android:textSize="16sp" />
 
         <Button
             android:id="@+id/button2"

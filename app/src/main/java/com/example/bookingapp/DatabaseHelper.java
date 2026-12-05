@@ -14,7 +14,7 @@ import java.util.List;
 public class DatabaseHelper extends SQLiteOpenHelper {
 
     private static final String DATABASE_NAME = "booking_app.db";
-    private static final int DATABASE_VERSION = 1; // change when database changes
+    private static final int DATABASE_VERSION = 2; // change when database changes
 
     private static final String TABLE_ROOMS = "rooms";
     private final String TABLE_BOOKINGS = "bookings";
@@ -27,12 +27,27 @@ public class DatabaseHelper extends SQLiteOpenHelper {
     public void onCreate(SQLiteDatabase db) {
         String createRoomsTable = "CREATE TABLE " + TABLE_ROOMS + " (" +
                 "room_id INTEGER PRIMARY KEY AUTOINCREMENT, " +
-                "name TEXT, type TEXT, capacity TEXT, includes TEXT, description TEXT, image INTEGER, request_count INTEGER)";
+                "name TEXT, " +
+                "type TEXT, " +
+                "capacity TEXT, " +
+                "includes TEXT, " +
+                "description TEXT, " +
+                "image INTEGER, " +
+                "request_count INTEGER)";
         db.execSQL(createRoomsTable);
 
         String createBookingsTable = "CREATE TABLE " + TABLE_BOOKINGS + " (" +
                 "booking_id INTEGER PRIMARY KEY AUTOINCREMENT, " +
-                "room_id INTEGER, image INTEGER, user_firstname TEXT, user_lastname TEXT, date TEXT, time TEXT, reason TEXT, status TEXT)";
+                "room_id INTEGER, " +
+                "room_name TEXT, " +
+                "image INTEGER, " +
+                "user_id INTEGER, " +
+                "user_firstname TEXT, " +
+                "user_lastname TEXT, " +
+                "date TEXT, " +
+                "time TEXT, " +
+                "reason TEXT, " +
+                "status TEXT)"; // full database schema to match bookingdatamodel
         db.execSQL(createBookingsTable);
 
         insertInitialRooms(db);
@@ -53,7 +68,15 @@ public class DatabaseHelper extends SQLiteOpenHelper {
     public List<RoomDataModel> getAllRooms() {
         List<RoomDataModel> roomList = new ArrayList<>();
         SQLiteDatabase db = this.getReadableDatabase();
-        Cursor cursor = db.rawQuery("SELECT * FROM " + TABLE_ROOMS, null);
+
+        String query = "SELECT r.room_id, r.name, r.type, r.capacity, r.includes, r.description, r.image, " +
+                "COUNT(b.booking_id) AS request_count " +
+                "FROM " + TABLE_ROOMS + " r " +
+                "LEFT JOIN " + TABLE_BOOKINGS + " b ON r.room_id = b.room_id " + // join tables using room id
+                "AND status = 'Pending' " + // only show pending
+                "GROUP BY r.room_id, r.name, r.type, r.capacity, r.includes, r.description, r.image";
+
+        Cursor cursor = db.rawQuery(query, null);
 
             if (cursor.moveToFirst()) {
                 do {
@@ -158,7 +181,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         SQLiteDatabase db = this.getWritableDatabase();
         ContentValues cv = new ContentValues();
 
-        cv.put("booking_id", booking.getBookingId());
+        // NOT booking id since it is auto-incremented
         cv.put("room_id", booking.getRoomId());
         cv.put("room_name", booking.getRoomName());
         cv.put("image", booking.getRoomImage());
@@ -176,7 +199,8 @@ public class DatabaseHelper extends SQLiteOpenHelper {
     public List<BookingDataModel> getUserBookings(String userId) {
         List<BookingDataModel> list = new ArrayList<>();
         SQLiteDatabase db = this.getReadableDatabase();
-        Cursor cursor = db.rawQuery("SELECT * FROM " + TABLE_BOOKINGS + " WHERE user_id = ?", new String[]{userId});
+        String query = "SELECT * FROM " + TABLE_BOOKINGS + " WHERE user_id = ? ORDER BY date DESC, time DESC"; // order by date and time descending"
+        Cursor cursor = db.rawQuery(query, new String[]{userId});
 
         if (cursor.moveToFirst()) {
             do {

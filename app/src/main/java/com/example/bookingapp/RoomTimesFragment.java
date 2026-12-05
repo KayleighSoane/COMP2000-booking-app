@@ -1,17 +1,22 @@
 package com.example.bookingapp;
 
+import static androidx.core.content.ContentProviderCompat.requireContext;
+
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.Button;
 import android.widget.ImageButton;
 import android.widget.ImageView;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 
+import com.google.android.material.bottomsheet.BottomSheetDialog;
 import com.google.android.material.chip.Chip;
 
 import java.util.Locale;
@@ -49,11 +54,11 @@ public class RoomTimesFragment extends Fragment {
             });
         }
 
-        populateChips(view);
+        populateChips(view, room, selectedDate, db);
         return view;
     }
 
-    private void populateChips(View view) {
+    private void populateChips(View view, RoomDataModel room, String selectedDate, DatabaseHelper db) {
         ViewGroup container = view.findViewById(R.id.vacantSlots);
         if (container == null) return;
 
@@ -62,11 +67,8 @@ public class RoomTimesFragment extends Fragment {
         int lastTime = 18; // 18:00 end time
 
         for (int hour = firstTime; hour < lastTime; hour++) { // for each hour
-            for (int min = 0; min < 60; min += 30) { // for each 30 mins
-                int nextMin = (min + 30) % 60; // %60: once min equals 60, goes back to zero, else remains 30
-                int nextHour = (min + 30 == 60) ? hour + 1 : hour; // if next min is 60, add 1 hour
 
-                String timeslotText = String.format(Locale.getDefault(), "%02d:%02d - %02d:%02d", hour, min, nextHour, nextMin);
+                String timeslotText = String.format(Locale.getDefault(), "%02d:00 - %02d:00", hour, hour + 1);
                 // locale changes the number format for different regions
 
                 Chip chip = (Chip) getLayoutInflater().inflate(R.layout.templatetimeslot, container, false);
@@ -74,8 +76,68 @@ public class RoomTimesFragment extends Fragment {
                 chip.setText(timeslotText); // put this iteration of timeslotText into this singular chip
                 chip.setCheckable(true); // selectable
 
+                chip.setOnClickListener(v -> {
+                    if (room != null) {
+                        showConfirmBookingBottomSheet(room, selectedDate, timeslotText, db);
+                    }
+                });
+
                 container.addView(chip);
             }
         }
+
+    private void showConfirmBookingBottomSheet(RoomDataModel room, String date, String time, DatabaseHelper db) {
+        BottomSheetDialog bottomSheetDialog = new BottomSheetDialog(requireContext());
+        View sheetview = getLayoutInflater().inflate(R.layout.booking_bottomsheet, null); // inflate the bottom sheet
+        bottomSheetDialog.setContentView(sheetview);
+
+        if (bottomSheetDialog.getWindow() != null) {
+            bottomSheetDialog.getWindow().findViewById(com.google.android.material.R.id.design_bottom_sheet)
+                    .setBackgroundResource(android.R.color.transparent); // sets background transparent instead of white
+        }
+
+        TextView sheetRoomName = sheetview.findViewById(R.id.sheetroomname);
+        TextView sheetUserName = sheetview.findViewById(R.id.sheetusername);
+        TextView sheetDate = sheetview.findViewById(R.id.sheetdate);
+        TextView sheetTime = sheetview.findViewById(R.id.sheettime);
+        TextView sheetReason = sheetview.findViewById(R.id.sheetreasoninput);
+        Button btnConfirm = sheetview.findViewById(R.id.requestbutton);
+
+        if (sheetRoomName != null) {
+            sheetRoomName.setText(room.getRoomName());
+        }
+        if (sheetUserName != null) { sheetUserName.setText("Kayleigh Soane"); } // change to include user data when user API implemented
+            if (sheetDate != null) { sheetDate.setText("Date: " + date); }
+            if (sheetTime != null) { sheetTime.setText("Time: " + time); }
+
+            if (btnConfirm != null) {
+                btnConfirm.setOnClickListener(v -> {
+                    String reason = (sheetReason != null && !sheetReason.getText().toString().trim().isEmpty())
+                            ? sheetReason.getText().toString().trim() : "General Meeting";
+
+                    BookingDataModel newBooking = new BookingDataModel(
+                            room.getRoomId(),
+                            room.getRoomName(),
+                            room.getRoomImage(),
+                            1,
+                            "Kayleigh",
+                            "Soane",
+                            date,
+                            time,
+                            reason,
+                            "Pending"
+                    );
+
+                    db.insertBooking(newBooking);
+
+                    Toast.makeText(requireContext(), "Booking Request Submitted", Toast.LENGTH_SHORT).show();
+
+                    bottomSheetDialog.dismiss();
+                    getParentFragmentManager().popBackStack();
+                });
+            }
+
+            bottomSheetDialog.show();
+        }
     }
-}
+

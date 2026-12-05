@@ -36,6 +36,7 @@ public class BookingDetailsFragment extends Fragment {
         TextView bookingdate = view.findViewById(R.id.dateinput);
         TextView bookingtime = view.findViewById(R.id.timeinput);
         TextView bookinguser = view.findViewById(R.id.userinput);
+        TextView bookingreason = view.findViewById(R.id.reasoninput);
         TextView bookingstatus = view.findViewById(R.id.statusinput);
 
         if (booking != null) {
@@ -44,6 +45,7 @@ public class BookingDetailsFragment extends Fragment {
             if (bookingdate != null) { bookingdate.setText(booking.getBookingDate()); }
             if (bookingtime != null) { bookingtime.setText(booking.getBookingTime()); }
             if (bookinguser != null) { bookinguser.setText(booking.getUserFirstName() + " " + booking.getUserLastName()); }
+            if (bookingreason != null) { bookingreason.setText(booking.getBookingReason()); }
             if (bookingstatus != null) { bookingstatus.setText(booking.getBookingStatus()); }
         }
 

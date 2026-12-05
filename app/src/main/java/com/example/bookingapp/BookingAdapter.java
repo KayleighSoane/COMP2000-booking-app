@@ -1,5 +1,6 @@
 package com.example.bookingapp;
 
+import android.content.Context;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -7,6 +8,8 @@ import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
+
+import com.google.android.material.card.MaterialCardView;
 
 import java.util.List;
 
@@ -25,6 +28,7 @@ public class BookingAdapter extends RecyclerView.Adapter<BookingAdapter.BookingV
     }
 
     static class BookingViewHolder extends RecyclerView.ViewHolder {
+        MaterialCardView cardView;
         TextView tvRoom;
         TextView tvDate;
         TextView tvTime;
@@ -32,6 +36,7 @@ public class BookingAdapter extends RecyclerView.Adapter<BookingAdapter.BookingV
 
         public BookingViewHolder(@NonNull View itemView) {
             super(itemView);
+            cardView = (MaterialCardView) itemView;
             tvRoom = itemView.findViewById(R.id.textView14);
             tvDate = itemView.findViewById(R.id.textView19);
             tvTime = itemView.findViewById(R.id.textView18);
@@ -56,7 +61,28 @@ public class BookingAdapter extends RecyclerView.Adapter<BookingAdapter.BookingV
         holder.tvTime.setText(booking.getBookingTime());
         holder.tvStatus.setText(booking.getBookingStatus());
 
-        holder.itemView.setOnClickListener(v -> clickListener.onBookingClick(booking));
+        String status = booking.getBookingStatus();
+        Context context = holder.itemView.getContext();
+
+        if ("Approved".equalsIgnoreCase(status)) {
+            holder.cardView.setStrokeColor(context.getResources().getColor(R.color.green));
+            holder.tvStatus.setTextColor(context.getResources().getColor(R.color.green));
+            holder.itemView.setAlpha(1.0f); // enable click listener and normal brightness for other bookings
+            holder.itemView.setOnClickListener(v -> clickListener.onBookingClick(booking));
+
+        } else if ("Pending".equalsIgnoreCase(status)) {
+            holder.cardView.setStrokeColor(context.getResources().getColor(R.color.yellow));
+            holder.tvStatus.setTextColor(context.getResources().getColor(R.color.yellow));
+            holder.itemView.setAlpha(1.0f);
+            holder.itemView.setOnClickListener(v -> clickListener.onBookingClick(booking));
+
+        } else if ("Rejected".equalsIgnoreCase(status) || "Cancelled".equalsIgnoreCase(status)) {
+            holder.cardView.setStrokeColor(context.getResources().getColor(R.color.red));
+            holder.tvStatus.setTextColor(context.getResources().getColor(R.color.red));
+            holder.itemView.setOnClickListener(null); // disable click listener for cancelled bookings
+            holder.itemView.setClickable(false); // disable click listener for cancelled bookings
+            holder.itemView.setAlpha(0.5f); // dim the card to show its unavailability
+        }
     }
 
     @Override

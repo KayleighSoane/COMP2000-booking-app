@@ -45,12 +45,13 @@
         ^ = frame layout
     One Java file to control all employee / manager access across all screens
 
-    task checklist:
+    TODO: Task checklist
     Create timeslot & booking implementation - show confirm booking bottomsheet
     Implement User database API (doesn't work yet, have to wait) and user roles
     App logo on login page
     update UI
     Implement booking & cancellation reasons in database, template cards.
+    Approve, reject or cancel booking to update booking status
     Notification system for employees
     mybookings and requests filter system / hide cancelled and past bookings, show by room
     Account page - view notifications, log out
@@ -61,4 +62,5 @@
     changed room card layout, size was unnecessary
     get rid of tablet layouts, make dark theme instead?
         tablet layout may be easier now with fragments
+    simplify booking function - too complicated for this coursework. Make 1 hour slots.
 -->
