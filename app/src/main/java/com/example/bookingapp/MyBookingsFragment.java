@@ -1,6 +1,5 @@
 package com.example.bookingapp;
 
-import android.content.Intent;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -12,7 +11,6 @@ import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
-import java.util.ArrayList;
 import java.util.List;
 
 public class MyBookingsFragment extends Fragment {
@@ -29,10 +27,10 @@ public class MyBookingsFragment extends Fragment {
         recyclerView.setLayoutManager(new LinearLayoutManager(requireContext()));
 
         UserDataModel activeUser = UserSession.getInstance().getCurrentUser();
-        int userId = (activeUser != null) ? activeUser.getUserId() : 1; // null fallback to prevent crashing before user logs in
+        String _id = (activeUser != null) ? activeUser.get_id() : "1"; // null fallback to prevent crashing before user logs in
 
         DatabaseHelper db = new DatabaseHelper(requireContext());
-        List<BookingDataModel> myBookings = db.getUserBookings(userId);
+        List<BookingDataModel> myBookings = db.getUserBookings(_id);
 
         BookingAdapter adapter = new BookingAdapter(myBookings, booking -> { // See BookingAdapter. Gets data and passes it to openBookingDetails
             openBookingDetails(booking);

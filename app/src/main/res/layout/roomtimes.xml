@@ -43,7 +43,7 @@
         android:padding="5dp"
         android:scaleType="fitCenter"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/rdeHeaderTitle"
+        app:layout_constraintTop_toBottomOf="@id/headerDivider3"
         app:srcCompat="?attr/homeAsUpIndicator"
         app:tint="@color/black" />
 

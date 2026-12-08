@@ -46,12 +46,11 @@
 
 
     TODO: Task checklist
-    Employees can't see bookings but managers can see all
     App logo on login page
     update UI - accessibility
     Notification system for employees
-    mybookings and requests filter system / hide cancelled and past bookings, show by room
-    Account page - view notifications, log out, view account info(?)
+    Account page - view notifications, log out, view account info
+    mybookings and requests filter system / hide cancelled and past bookings, show by room (?)
     potentially simplify code?
     Dark theme or tablet layout
     Profile page - implement updating details and deleting account

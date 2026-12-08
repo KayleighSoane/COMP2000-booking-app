@@ -16,7 +16,7 @@ import java.util.Map;
 public class DatabaseHelper extends SQLiteOpenHelper {
 
     private static final String DATABASE_NAME = "booking_app.db";
-    private static final int DATABASE_VERSION = 2; // change when database changes
+    private static final int DATABASE_VERSION = 4; // change when database changes
 
     private static final String TABLE_ROOMS = "rooms";
     private final String TABLE_BOOKINGS = "bookings";
@@ -158,7 +158,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
                         cursor.getInt(1), // roomid
                         cursor.getString(2), // roomname
                         cursor.getInt(3), // image
-                        cursor.getInt(4), // userid
+                        cursor.getString(4), // userid
                         cursor.getString(5), // userfirstname
                         cursor.getString(6), // userlastname
                         cursor.getString(7), // date
@@ -198,7 +198,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         return db.insert(TABLE_BOOKINGS, null, cv);
     }
 
-    public List<BookingDataModel> getUserBookings(int userId) {
+    public List<BookingDataModel> getUserBookings(String userId) {
         List<BookingDataModel> list = new ArrayList<>();
         SQLiteDatabase db = this.getReadableDatabase();
         String query = "SELECT * FROM " + TABLE_BOOKINGS + " WHERE user_id = ? ORDER BY date DESC, time DESC"; // order by date and time descending"
@@ -211,7 +211,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
                         cursor.getInt(1), // roomid
                         cursor.getString(2), // roomname
                         cursor.getInt(3), // image
-                        cursor.getInt(4), // userid
+                        cursor.getString(4), // userid
                         cursor.getString(5), // userfirstname
                         cursor.getString(6), // userlastname
                         cursor.getString(7), // date
@@ -244,7 +244,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
                     cursor.getInt(1), // roomid
                     cursor.getString(2), // roomname
                     cursor.getInt(3), // image
-                    cursor.getInt(4), // userid
+                    cursor.getString(4), // userid
                     cursor.getString(5), // userfirstname
                     cursor.getString(6), // userlastname
                     cursor.getString(7), // date

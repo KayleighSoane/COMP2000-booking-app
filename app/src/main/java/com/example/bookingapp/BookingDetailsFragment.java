@@ -39,6 +39,16 @@ public class BookingDetailsFragment extends Fragment {
         TextView bookingreason = view.findViewById(R.id.reasoninput);
         TextView bookingstatus = view.findViewById(R.id.statusinput);
 
+        TextView bookingheader = view.findViewById(R.id.vbHeaderTitle);
+        boolean fromChip = (args != null) && args.getBoolean("fromChip", false);
+        if (bookingheader != null) {
+            if (fromChip) {
+                bookingheader.setText(booking.getRoomName());
+            } else {
+                bookingheader.setText("My Bookings");
+            };
+        }
+
         if (booking != null) {
             if (roomimageview != null) { roomimageview.setImageResource(booking.getRoomImage()); }
             if (bookingname != null) { bookingname.setText(booking.getRoomName()); }

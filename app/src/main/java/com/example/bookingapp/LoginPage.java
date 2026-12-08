@@ -2,6 +2,7 @@ package com.example.bookingapp;
 
 import android.os.Bundle;
 import android.content.Intent;
+import android.util.Log;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.Toast;
@@ -55,6 +56,7 @@ public class LoginPage extends AppCompatActivity {
                 @Override
                 public void onError(String errorMessage) {
                     Toast.makeText(LoginPage.this, errorMessage, Toast.LENGTH_SHORT).show();
+                    Log.e("LoginPage", errorMessage);
                 }
             });
 

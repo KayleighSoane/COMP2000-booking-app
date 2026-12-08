@@ -4,6 +4,7 @@ import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.ImageButton;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -36,6 +37,13 @@ public class RequestsPageFragment extends Fragment {
 
         RecyclerView recyclerView = view.findViewById(R.id.reqrecyclerView);
         recyclerView.setLayoutManager(new LinearLayoutManager(requireContext())); // requirecontext so it can use the fragment's context
+
+        ImageButton backButton = view.findViewById(R.id.backbtn2);
+        if (backButton != null) {
+            backButton.setOnClickListener(v -> {
+                getParentFragmentManager().popBackStack(); // go back to previous fragment if back button pressed
+            });
+        }
 
         refreshRequests(recyclerView, db, roomId);
 

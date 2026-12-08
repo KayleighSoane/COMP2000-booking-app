@@ -64,6 +64,7 @@ public class UserApiConnection {
                         }
                     } catch (Exception e) {
                         callback.onError("Gson parsing error: " + e.getMessage());
+                        Log.e("UserApiConnection", "Gson parsing error: " + e.getMessage(), e);
                     }
                 },
                 error -> {

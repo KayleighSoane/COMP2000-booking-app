@@ -1,7 +1,7 @@
 package com.example.bookingapp;
 
 public class UserDataModel {
-    private int userId;
+    private String _id;
     private String username;
     private String password;
     private String firstname;
@@ -12,8 +12,8 @@ public class UserDataModel {
 
     public UserDataModel() {} // empty constructor required for Gson
 
-    public UserDataModel(int userId, String username, String password, String firstname, String lastname, String email, String contact, String usertype) {
-        this.userId = userId;
+    public UserDataModel(String _id, String username, String password, String firstname, String lastname, String email, String contact, String usertype) {
+        this._id = _id;
         this.username = username;
         this.password = password;
         this.firstname = firstname;
@@ -24,8 +24,8 @@ public class UserDataModel {
     }
 
     // getters and setters for each field
-    public int getUserId() { return userId; }
-    public void setUserId(int userId) { this.userId = userId; }
+    public String get_id() { return _id; }
+    public void set_id(String _id) { this._id = _id; }
 
     public String getUsername() { return username; }
     public void setUsername(String username) { this.username = username; }

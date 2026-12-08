@@ -1,7 +1,5 @@
 package com.example.bookingapp;
 
-import static androidx.core.content.ContentProviderCompat.requireContext;
-
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -19,7 +17,6 @@ import androidx.fragment.app.Fragment;
 import com.google.android.material.bottomsheet.BottomSheetDialog;
 import com.google.android.material.chip.Chip;
 
-import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 
@@ -93,6 +90,7 @@ public class RoomTimesFragment extends Fragment {
                         int id = (int) v.getTag(); // get specific booking id from chip's tag
                         Bundle args = new Bundle();
                         args.putInt("bookingId", id);
+                        args.putBoolean("fromChip", true);
 
                         BookingDetailsFragment detailsFragment = new BookingDetailsFragment();
                         detailsFragment.setArguments(args);
@@ -141,7 +139,7 @@ public class RoomTimesFragment extends Fragment {
         UserDataModel activeUser = UserSession.getInstance().getCurrentUser();
         String firstname = (activeUser != null ) ? activeUser.getFirstname() : "John"; // need to include null fallbacks so it doesn't crash before a user logs in
         String lastname = (activeUser != null) ? activeUser.getLastname() : "Doe";
-        int userId = (activeUser != null) ? activeUser.getUserId() : 1;
+        String _id = (activeUser != null) ? activeUser.get_id() : "1"; // no other crested user should have id 1 so it won't collide with API users
         Boolean isManager = UserSession.getInstance().isManager();
 
         if (sheetUserName != null) sheetUserName.setText(firstname + " " + lastname);
@@ -159,14 +157,14 @@ public class RoomTimesFragment extends Fragment {
         if (btnConfirm != null) {
             btnConfirm.setOnClickListener(v -> {
                 saveBookingToDatabase(room, date, time, "Pending", "Booking request submitted",
-                        sheetReason, userId, firstname, lastname, db, bottomSheetDialog);
+                        sheetReason, _id, firstname, lastname, db, bottomSheetDialog);
             });
         }
 
         if (btnManagerConfirm != null) {
             btnManagerConfirm.setOnClickListener(v -> { // add to database as approved if press manager button. won't go through requests page
                 saveBookingToDatabase(room, date, time, "Approved", "Booking created successfully",
-                        sheetReason, userId, firstname, lastname, db, bottomSheetDialog);
+                        sheetReason, _id, firstname, lastname, db, bottomSheetDialog);
             });
         }
 
@@ -175,7 +173,7 @@ public class RoomTimesFragment extends Fragment {
     }
 
     private void saveBookingToDatabase(RoomDataModel room, String date, String time, String status, String message,
-                                       TextView sheetReason, int userId, String firstname, String lastname,
+                                       TextView sheetReason, String _id, String firstname, String lastname,
                                        DatabaseHelper db, BottomSheetDialog dialog) {
         String reason = (sheetReason != null && sheetReason.getText() != null && !sheetReason.getText().toString().trim().isEmpty())
                 ? sheetReason.getText().toString().trim() : "No reason provided";
@@ -184,7 +182,7 @@ public class RoomTimesFragment extends Fragment {
                 room.getRoomId(),
                 room.getRoomName(),
                 room.getRoomImage(),
-                userId,
+                _id,
                 firstname,
                 lastname,
                 date,
