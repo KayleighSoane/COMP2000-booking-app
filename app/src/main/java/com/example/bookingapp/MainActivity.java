@@ -21,6 +21,12 @@ public class MainActivity extends AppCompatActivity {
         NavigationBarView nav = findViewById(R.id.bottomNavigationView);
 
         if (nav!= null) {
+
+            // hide requests page if user is not a manager
+            if (!UserSession.getInstance().isManager()) {
+                nav.getMenu().findItem(R.id.requests).setVisible(false);
+            }
+
             nav.setOnItemSelectedListener(item -> {
                 int id = item.getItemId();
                 if (id == R.id.rooms) {

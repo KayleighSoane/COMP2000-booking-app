@@ -28,8 +28,12 @@ public class MyBookingsFragment extends Fragment {
         RecyclerView recyclerView = view.findViewById(R.id.mybookingsrecycler);
         recyclerView.setLayoutManager(new LinearLayoutManager(requireContext()));
 
+        UserDataModel activeUser = UserSession.getInstance().getCurrentUser();
+        int userId = (activeUser != null) ? activeUser.getUserId() : 1; // null fallback to prevent crashing before user logs in
+
         DatabaseHelper db = new DatabaseHelper(requireContext());
-        List<BookingDataModel> myBookings = db.getUserBookings("1");
+        List<BookingDataModel> myBookings = db.getUserBookings(userId);
+
         BookingAdapter adapter = new BookingAdapter(myBookings, booking -> { // See BookingAdapter. Gets data and passes it to openBookingDetails
             openBookingDetails(booking);
         });

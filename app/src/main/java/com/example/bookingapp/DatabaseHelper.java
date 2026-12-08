@@ -9,7 +9,9 @@ import android.database.sqlite.SQLiteOpenHelper;
 import androidx.annotation.Nullable;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 public class DatabaseHelper extends SQLiteOpenHelper {
 
@@ -196,11 +198,11 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         return db.insert(TABLE_BOOKINGS, null, cv);
     }
 
-    public List<BookingDataModel> getUserBookings(String userId) {
+    public List<BookingDataModel> getUserBookings(int userId) {
         List<BookingDataModel> list = new ArrayList<>();
         SQLiteDatabase db = this.getReadableDatabase();
         String query = "SELECT * FROM " + TABLE_BOOKINGS + " WHERE user_id = ? ORDER BY date DESC, time DESC"; // order by date and time descending"
-        Cursor cursor = db.rawQuery(query, new String[]{userId});
+        Cursor cursor = db.rawQuery(query, new String[]{String.valueOf(userId)});
 
         if (cursor.moveToFirst()) {
             do {
@@ -231,7 +233,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         db.update(TABLE_BOOKINGS, cv, "booking_id = ?", new String[]{String.valueOf(bookingId)});
     }
 
-    public BookingDataModel getBookingById(int bookingId) { // vide booking details in bookingdetailsfragment
+    public BookingDataModel getBookingById(int bookingId) { // view booking details in bookingdetailsfragment
         SQLiteDatabase db = this.getReadableDatabase();
         Cursor cursor = db.rawQuery("SELECT * FROM " + TABLE_BOOKINGS + " WHERE booking_id = ?", new String[]{String.valueOf(bookingId)});
         BookingDataModel booking = null; // default value
@@ -254,4 +256,28 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         cursor.close();
         return booking;
     }
+
+    // used to filter time slots to prevent access to booked slots
+    // updated from just returning booked slots to also returning booking id so that managers can access employee's booking details by selecting booked chips
+    public Map<String, Integer> getBookedTimeSlots(int roomId, String date) {
+        Map<String, Integer> bookedSlots = new HashMap<>();
+        SQLiteDatabase db = this.getReadableDatabase();
+
+        String query = "SELECT time, booking_id FROM " + TABLE_BOOKINGS + " WHERE room_id = ? AND date = ? AND status != 'Cancelled' AND status != 'Rejected'";
+        // can still see bookings that have been requested, still requestable by other users.
+        // if one user's reason is better than another's, manager may choose to approve one person over another.
+        // also extracts booking id
+        Cursor cursor = db.rawQuery(query, new String[]{String.valueOf(roomId), date});
+
+        if (cursor.moveToFirst()) {
+            do {
+                String time = cursor.getString(0);
+                int bookingId = cursor.getInt(1);
+                bookedSlots.put(time, bookingId);
+            } while (cursor.moveToNext());
+        }
+        cursor.close();
+        return bookedSlots;
+    }
+
 }

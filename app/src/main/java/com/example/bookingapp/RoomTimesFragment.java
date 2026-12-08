@@ -19,7 +19,9 @@ import androidx.fragment.app.Fragment;
 import com.google.android.material.bottomsheet.BottomSheetDialog;
 import com.google.android.material.chip.Chip;
 
+import java.util.List;
 import java.util.Locale;
+import java.util.Map;
 
 public class RoomTimesFragment extends Fragment {
 
@@ -60,7 +62,11 @@ public class RoomTimesFragment extends Fragment {
 
     private void populateChips(View view, RoomDataModel room, String selectedDate, DatabaseHelper db) {
         ViewGroup container = view.findViewById(R.id.vacantSlots);
-        if (container == null) return;
+        if (container == null || room == null) return;
+
+        String validDate = (selectedDate != null) ? selectedDate : ""; // if selectedDate is null, set it to empty string
+        Map<String, Integer> bookedSlots = db.getBookedTimeSlots(room.getRoomId(), validDate);
+        boolean isManager = UserSession.getInstance().isManager();
 
         // set limits for booking slot times
         int firstTime = 8; // 8:00 start time
@@ -73,14 +79,39 @@ public class RoomTimesFragment extends Fragment {
 
                 Chip chip = (Chip) getLayoutInflater().inflate(R.layout.templatetimeslot, container, false);
                 // AttachToRoot is false so instead of immediately being displayed, gets attributes below first. Is attached through addView
-                chip.setText(timeslotText); // put this iteration of timeslotText into this singular chip
-                chip.setCheckable(true); // selectable
 
-                chip.setOnClickListener(v -> {
-                    if (room != null) {
-                        showConfirmBookingBottomSheet(room, selectedDate, timeslotText, db);
-                    }
-                });
+            if (bookedSlots.containsKey(timeslotText)) {
+                int bookingId = bookedSlots.get(timeslotText);
+                chip.setText(timeslotText + " (Booked)");
+
+                if (isManager) {
+                    chip.setTag(bookingId);
+                    chip.setAlpha(0.8f);
+
+                    // get data and open bookingdetails fragment
+                    chip.setOnClickListener(v -> {
+                        int id = (int) v.getTag(); // get specific booking id from chip's tag
+                        Bundle args = new Bundle();
+                        args.putInt("bookingId", id);
+
+                        BookingDetailsFragment detailsFragment = new BookingDetailsFragment();
+                        detailsFragment.setArguments(args);
+
+                        getParentFragmentManager().beginTransaction()
+                                .replace(R.id.fragmentContainer, detailsFragment)
+                                .addToBackStack(null)
+                                .commit();
+                    });
+
+                } else {
+                    chip.setEnabled(false); // not selectable
+                    chip.setAlpha(0.3f);
+                }
+            } else {
+                chip.setText(timeslotText);
+                chip.setEnabled(true); // selectable
+                chip.setOnClickListener(v -> showConfirmBookingBottomSheet(room, selectedDate, timeslotText, db));
+            }
 
                 container.addView(chip);
             }
@@ -101,43 +132,72 @@ public class RoomTimesFragment extends Fragment {
         TextView sheetDate = sheetview.findViewById(R.id.sheetdate);
         TextView sheetTime = sheetview.findViewById(R.id.sheettime);
         TextView sheetReason = sheetview.findViewById(R.id.sheetreasoninput);
+
         Button btnConfirm = sheetview.findViewById(R.id.requestbutton);
+        Button btnManagerConfirm = sheetview.findViewById(R.id.managercreatebooking);
 
-        if (sheetRoomName != null) {
-            sheetRoomName.setText(room.getRoomName());
+        if (sheetRoomName != null) { sheetRoomName.setText(room.getRoomName()); }
+
+        UserDataModel activeUser = UserSession.getInstance().getCurrentUser();
+        String firstname = (activeUser != null ) ? activeUser.getFirstname() : "John"; // need to include null fallbacks so it doesn't crash before a user logs in
+        String lastname = (activeUser != null) ? activeUser.getLastname() : "Doe";
+        int userId = (activeUser != null) ? activeUser.getUserId() : 1;
+        Boolean isManager = UserSession.getInstance().isManager();
+
+        if (sheetUserName != null) sheetUserName.setText(firstname + " " + lastname);
+        if (sheetDate != null) sheetDate.setText("Date: " + date);
+        if (sheetTime != null) sheetTime.setText("Time: " + time);
+
+        if (isManager) { // if user is manager, show manager button instead of request button
+            if (btnManagerConfirm != null) btnManagerConfirm.setVisibility(View.VISIBLE);
+            if (btnConfirm != null) btnConfirm.setVisibility(View.GONE);
+        } else {
+            if (btnConfirm != null) btnConfirm.setVisibility(View.VISIBLE);
+            if (btnManagerConfirm != null) btnManagerConfirm.setVisibility(View.GONE);
         }
-        if (sheetUserName != null) { sheetUserName.setText("Kayleigh Soane"); } // change to include user data when user API implemented
-            if (sheetDate != null) { sheetDate.setText("Date: " + date); }
-            if (sheetTime != null) { sheetTime.setText("Time: " + time); }
 
-            if (btnConfirm != null) {
-                btnConfirm.setOnClickListener(v -> {
-                    String reason = (sheetReason != null && !sheetReason.getText().toString().trim().isEmpty())
-                            ? sheetReason.getText().toString().trim() : "General Meeting";
-
-                    BookingDataModel newBooking = new BookingDataModel(
-                            room.getRoomId(),
-                            room.getRoomName(),
-                            room.getRoomImage(),
-                            1,
-                            "Kayleigh",
-                            "Soane",
-                            date,
-                            time,
-                            reason,
-                            "Pending"
-                    );
-
-                    db.insertBooking(newBooking);
-
-                    Toast.makeText(requireContext(), "Booking Request Submitted", Toast.LENGTH_SHORT).show();
-
-                    bottomSheetDialog.dismiss();
-                    getParentFragmentManager().popBackStack();
-                });
-            }
-
-            bottomSheetDialog.show();
+        if (btnConfirm != null) {
+            btnConfirm.setOnClickListener(v -> {
+                saveBookingToDatabase(room, date, time, "Pending", "Booking request submitted",
+                        sheetReason, userId, firstname, lastname, db, bottomSheetDialog);
+            });
         }
+
+        if (btnManagerConfirm != null) {
+            btnManagerConfirm.setOnClickListener(v -> { // add to database as approved if press manager button. won't go through requests page
+                saveBookingToDatabase(room, date, time, "Approved", "Booking created successfully",
+                        sheetReason, userId, firstname, lastname, db, bottomSheetDialog);
+            });
+        }
+
+        bottomSheetDialog.show();
+
     }
+
+    private void saveBookingToDatabase(RoomDataModel room, String date, String time, String status, String message,
+                                       TextView sheetReason, int userId, String firstname, String lastname,
+                                       DatabaseHelper db, BottomSheetDialog dialog) {
+        String reason = (sheetReason != null && sheetReason.getText() != null && !sheetReason.getText().toString().trim().isEmpty())
+                ? sheetReason.getText().toString().trim() : "No reason provided";
+
+        BookingDataModel newBooking = new BookingDataModel(
+                room.getRoomId(),
+                room.getRoomName(),
+                room.getRoomImage(),
+                userId,
+                firstname,
+                lastname,
+                date,
+                time,
+                reason,
+                status // will say approved for managers, pending for employees
+        );
+
+        db.insertBooking(newBooking);
+        Toast.makeText(requireContext(), message, Toast.LENGTH_SHORT).show();
+
+        dialog.dismiss();
+        getParentFragmentManager().popBackStack();
+    }
+}
 

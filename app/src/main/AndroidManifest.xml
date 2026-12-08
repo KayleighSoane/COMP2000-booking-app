@@ -2,7 +2,10 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
+    <uses-permission android:name="android.permission.INTERNET" />
+
     <application
+        android:usesCleartextTraffic="true"
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:fullBackupContent="@xml/backup_rules"
@@ -31,36 +34,33 @@
 <!--
     Assignment 2 to do:
 
-    Create manager UI
-
-    Create database
-
     User role management:
-    When user logs in, checks user's role and updates UI accordingly
-    Dynamically change UI based on user role
-    If employee logged in, hide buttons & elements only managers are allowed to see & use
-    Both user types can use the same layouts and activities
-    Will only need to implement the extra activities for managers to carry out extra responsibilities
-    If roles have different buttons but in the same place, place them overlapping - when logged in, one will disappear.
-        ^ = frame layout
-    One Java file to control all employee / manager access across all screens
+    allow managers to see all employees bookings
+        can press on booked slots and see details and are able to cancel them
+        assign booking id to booked chips and then access booking details page through the booking id
+        need to make a method in databasehelper to get specific booking id
+    employees can't see any booked slots - implement through database
+
+        when an employee views time slots, query database. make function in database helper, check before populating chips.
+    dont allow double bookings - if booking already exists
+
 
     TODO: Task checklist
-    Create timeslot & booking implementation - show confirm booking bottomsheet
-    Implement User database API (doesn't work yet, have to wait) and user roles
+    Employees can't see bookings but managers can see all
     App logo on login page
-    update UI
-    Implement booking & cancellation reasons in database, template cards.
-    Approve, reject or cancel booking to update booking status
+    update UI - accessibility
     Notification system for employees
     mybookings and requests filter system / hide cancelled and past bookings, show by room
-    Account page - view notifications, log out
+    Account page - view notifications, log out, view account info(?)
     potentially simplify code?
+    Dark theme or tablet layout
 
     CHANGES MADE TO INITIAL PLAN:
     changed booking slots to 30 min intervals
     changed room card layout, size was unnecessary
     get rid of tablet layouts, make dark theme instead?
         tablet layout may be easier now with fragments
-    simplify booking function - too complicated for this coursework. Make 1 hour slots.
+    simplify booking function -
+        too complicated for this coursework. Select one chip, no in-betweens
+    multiple users can request the same time slot until a request gets approved
 -->
