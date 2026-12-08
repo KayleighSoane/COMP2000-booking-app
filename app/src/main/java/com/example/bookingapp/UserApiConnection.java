@@ -8,6 +8,7 @@ import androidx.appcompat.app.AppCompatActivity;
 import com.android.volley.Request;
 import com.android.volley.RequestQueue;
 import com.android.volley.toolbox.JsonArrayRequest;
+import com.android.volley.toolbox.JsonObjectRequest;
 import com.android.volley.toolbox.JsonRequest;
 import com.android.volley.toolbox.Volley;
 import com.google.gson.Gson;
@@ -21,10 +22,8 @@ import java.util.List;
 
 public class UserApiConnection {
 
-    private static final String BASE_URL = "https://jsonplaceholder.typicode.com/users";
-            // "http://10.0.2.2/comp2000/coursework/read_all_users/10860938"; // API endpoint
+    private static final String BASE_URL = "http://10.240.72.28/comp2000/coursework/read_all_users/10860938"; // API endpoint
     private final RequestQueue requestQueue;
-    private static final Gson gson = new Gson();
 
     // take user's entered credentials, check if they exist in the API database
     public interface AuthCallback {
@@ -37,14 +36,17 @@ public class UserApiConnection {
     }
 
     public void authenticate(String email, String password, AuthCallback callback) {
-        JsonArrayRequest request = new JsonArrayRequest(
+        JsonObjectRequest request = new JsonObjectRequest(
                 Request.Method.GET, // GET request
                 BASE_URL,
                 null,
                 response -> {
                     try {
+                        JSONArray usersArray = response.getJSONArray("users"); // get user array [] from JSON
+
+                        Gson gson = new Gson();
                         Type listType = new TypeToken<List<UserDataModel>>() {}.getType();
-                        List<UserDataModel> users = gson.fromJson(response.toString(), listType);
+                        List<UserDataModel> users = gson.fromJson(usersArray.toString(), listType);
 
                         UserDataModel matchedUser = null;
                         for (UserDataModel u : users) {

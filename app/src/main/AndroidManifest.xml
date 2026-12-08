@@ -54,6 +54,9 @@
     Account page - view notifications, log out, view account info(?)
     potentially simplify code?
     Dark theme or tablet layout
+    Profile page - implement updating details and deleting account
+    Implement threads?
+
 
     CHANGES MADE TO INITIAL PLAN:
     changed booking slots to 30 min intervals
