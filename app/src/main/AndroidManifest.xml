@@ -34,21 +34,13 @@
 <!--
     Assignment 2 to do:
 
-    User role management:
-    allow managers to see all employees bookings
-        can press on booked slots and see details and are able to cancel them
-        assign booking id to booked chips and then access booking details page through the booking id
-        need to make a method in databasehelper to get specific booking id
-    employees can't see any booked slots - implement through database
-
-        when an employee views time slots, query database. make function in database helper, check before populating chips.
-    dont allow double bookings - if booking already exists
-
-
     TODO: Task checklist
+    Add cancellation and rejection reasons to cards?
     App logo on login page
     update UI - accessibility
-    Notification system for employees
+    Notification system for new requests & booking status changes - save in database to create notif log? can't click on them but can see them in the log
+    Add text if mybookings and notification pages are empty "no bookings yet" etc
+    Add notification
     Account page - view notifications, log out, view account info
     mybookings and requests filter system / hide cancelled and past bookings, show by room (?)
     potentially simplify code?

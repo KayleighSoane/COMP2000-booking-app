@@ -38,6 +38,9 @@ public class MainActivity extends AppCompatActivity {
                 } else if (id == R.id.requests) {
                     loadFragment(new RequestRoomsFragment());
                     return true;
+                } else if (id == R.id.profile) {
+                    loadFragment(new ProfilePageFragment());
+                    return true;
                 }
                 return false;
             });

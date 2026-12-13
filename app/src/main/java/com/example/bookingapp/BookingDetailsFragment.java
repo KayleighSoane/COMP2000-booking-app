@@ -83,7 +83,7 @@ public class BookingDetailsFragment extends Fragment {
 
         if (bottomSheetDialog.getWindow() != null) {
             bottomSheetDialog.getWindow().findViewById(com.google.android.material.R.id.design_bottom_sheet)
-                    .setBackgroundResource(android.R.color.transparent); // sets background transparent instead of white
+                    .setBackgroundResource(android.R.color.transparent); // sets background transparent instead of white when bottomsheet appears
         }
 
         TextView cancelroom = sheetview.findViewById(R.id.cancelroomname);
@@ -92,6 +92,9 @@ public class BookingDetailsFragment extends Fragment {
         TextView canceltime = sheetview.findViewById(R.id.canceltime);
         Button cancelbutton = sheetview.findViewById(R.id.cancelbutton);
 
+        TextView cancelreasoninput = sheetview.findViewById(R.id.cancelinputreason);
+        String cancelreason = cancelreasoninput.getText().toString();
+
         if (cancelroom != null) { cancelroom.setText(booking.getRoomName()); }
         if (cancelusername != null) { cancelusername.setText(booking.getUserFirstName() + " " + booking.getUserLastName()); }
         if (canceldate != null) { canceldate.setText(booking.getBookingDate()); }
@@ -99,7 +102,7 @@ public class BookingDetailsFragment extends Fragment {
 
         if(cancelbutton != null) {
             cancelbutton.setOnClickListener(v -> {
-                db.updateBookingStatus(booking.getBookingId(), "Cancelled"); // update booking status to cancelled
+                db.updateBookingStatus(booking.getBookingId(), "Cancelled", cancelreason); // update booking status to cancelled
                 Toast.makeText(requireContext(), "Booking cancelled", Toast.LENGTH_SHORT).show();
 
                 bottomSheetDialog.dismiss(); // dismiss bottom sheet
@@ -107,7 +110,7 @@ public class BookingDetailsFragment extends Fragment {
             });
 
         }
-
+// TODO : implement cancellation reason
         bottomSheetDialog.show();
     }
 }

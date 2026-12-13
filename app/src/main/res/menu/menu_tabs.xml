@@ -16,7 +16,7 @@
         android:title="@string/tab_bookings" />
 
     <item
-        android:id="@+id/account"
+        android:id="@+id/profile"
         android:icon="@drawable/ic_account"
         android:title="@string/tab_account" />
 

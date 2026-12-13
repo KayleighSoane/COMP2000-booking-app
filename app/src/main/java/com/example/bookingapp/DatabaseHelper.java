@@ -16,10 +16,12 @@ import java.util.Map;
 public class DatabaseHelper extends SQLiteOpenHelper {
 
     private static final String DATABASE_NAME = "booking_app.db";
-    private static final int DATABASE_VERSION = 4; // change when database changes
+    private static final int DATABASE_VERSION = 5; // change when database changes
 
     private static final String TABLE_ROOMS = "rooms";
     private final String TABLE_BOOKINGS = "bookings";
+    private final String TABLE_NOTIFICATIONS = "notifications";
+
 
     public DatabaseHelper(@Nullable Context context) { // nullable so it can be used in fragments
         super(context, DATABASE_NAME, null, DATABASE_VERSION);
@@ -43,7 +45,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
                 "room_id INTEGER, " +
                 "room_name TEXT, " +
                 "image INTEGER, " +
-                "user_id INTEGER, " +
+                "user_id TEXT, " +
                 "user_firstname TEXT, " +
                 "user_lastname TEXT, " +
                 "date TEXT, " +
@@ -52,7 +54,16 @@ public class DatabaseHelper extends SQLiteOpenHelper {
                 "status TEXT)"; // full database schema to match bookingdatamodel
         db.execSQL(createBookingsTable);
 
+        String createNotificationsTable = "CREATE TABLE " + TABLE_NOTIFICATIONS + " (" +
+                "notification_id INTEGER PRIMARY KEY AUTOINCREMENT, " +
+                "user_id TEXT, " +
+                "title TEXT, " +
+                "message TEXT, " +
+                "timestamp TEXT)";
+        db.execSQL(createNotificationsTable);
+
         insertInitialRooms(db);
+
     }
 
     @Override
@@ -226,10 +237,11 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         return list;
     }
 
-    public void updateBookingStatus(int bookingId, String newStatus) {
+    public void updateBookingStatus(int bookingId, String newStatus, String reason) {
         SQLiteDatabase db = this.getWritableDatabase();
         ContentValues cv = new ContentValues();
         cv.put("status", newStatus);
+        if (reason != null && !reason.trim().isEmpty()) cv.put("reason", reason);
         db.update(TABLE_BOOKINGS, cv, "booking_id = ?", new String[]{String.valueOf(bookingId)});
     }
 
@@ -278,6 +290,43 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         }
         cursor.close();
         return bookedSlots;
+    }
+
+
+
+
+    // ------------- NOTIFICATION TABLE -------------
+
+    // new notifications
+    public void insertNotification(String userId, String title, String message, String timestamp) {
+        SQLiteDatabase db = this.getWritableDatabase();
+        ContentValues cv = new ContentValues();
+        cv.put("user_id", userId);
+        cv.put("title", title);
+        cv.put("message", message);
+        cv.put("timestamp", timestamp);
+        db.insert(TABLE_NOTIFICATIONS, null, cv);
+    }
+
+    // show existing notifications
+    public List<NotificationDataModel> getUserNotifications(String userId) {
+        List<NotificationDataModel> list = new ArrayList<>();
+        SQLiteDatabase db = this.getReadableDatabase();
+        Cursor cursor = db.rawQuery("SELECT * FROM " + TABLE_NOTIFICATIONS + " WHERE user_id = ? ORDER BY notification_id DESC", new String[]{String.valueOf(userId)});
+
+        if (cursor.moveToFirst()) {
+            do {
+                list.add(new NotificationDataModel(
+                        cursor.getInt(0), // notificationid
+                        cursor.getString(1), // userid
+                        cursor.getString(2), // title
+                        cursor.getString(3), // message
+                        cursor.getString(4) // timestamp
+                ));
+            } while (cursor.moveToNext());
+        }
+        cursor.close();
+        return list;
     }
 
 }
