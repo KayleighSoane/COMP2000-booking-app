@@ -47,14 +47,25 @@ public class RequestsPageFragment extends Fragment {
             });
         }
 
-        refreshRequests(recyclerView, db, roomId);
+        refreshRequests(recyclerView, db, roomId, view);
 
         return view;
     }
 
-    private void refreshRequests(RecyclerView recyclerView, DatabaseHelper db, int roomId) {
+    private void refreshRequests(RecyclerView recyclerView, DatabaseHelper db, int roomId, View view) {
         List<BookingDataModel> requests = db.getRequestsForRoom(roomId);
+
+        TextView empty = view.findViewById(R.id.notificationmessage3);
+        if (requests.isEmpty()) {
+            empty.setVisibility(View.VISIBLE);
+            recyclerView.setVisibility(View.GONE);
+        } else {
+            empty.setVisibility(View.GONE);
+            recyclerView.setVisibility(View.VISIBLE);
+        }
+
         RequestAdapter adapter = new RequestAdapter(requests, new RequestAdapter.OnRequestActionListener() {
+
         final SimpleDateFormat df = new SimpleDateFormat("d MMM HH:mm", Locale.getDefault());
         final String timestamp = df.format(new Date()); // get current date and time for notification
 
@@ -69,7 +80,7 @@ public class RequestsPageFragment extends Fragment {
 
                 );
                 Toast.makeText(requireContext(), "Request approved", Toast.LENGTH_SHORT).show();
-                refreshRequests(recyclerView, db, roomId);
+                refreshRequests(recyclerView, db, roomId, view); // re-call refreshRequests to update the list
             }
 
             @Override
@@ -83,17 +94,11 @@ public class RequestsPageFragment extends Fragment {
                 );
 
                 Toast.makeText(requireContext(), "Request rejected ", Toast.LENGTH_SHORT).show();
-                refreshRequests(recyclerView, db, roomId);
+                refreshRequests(recyclerView, db, roomId, view);
             }
         });
 
         recyclerView.setAdapter(adapter);
     }
 
-    // TODO: add notifications for managers for new requests + red notif badge when new requests
-    // TODO: if a room has one or more requests, make it bold / highlighted so it is easy to see
-    // TODO: show red notification badge on nav bar and also on notification button to show new notifications
-// Added user profile page + notification page. Updated database version to build norifications table
-//
-//Notifications for employees when managers approve / reject bookings works
 }

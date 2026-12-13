@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:tools="http://schemas.android.com/tools">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
     <uses-permission android:name="android.permission.INTERNET" />
 
@@ -36,17 +35,19 @@
 
     TODO: Task checklist
     Add cancellation and rejection reasons to cards?
+    Profile page - edit profile and log out
     App logo on login page
     update UI - accessibility
-    Notification system for new requests & booking status changes - save in database to create notif log? can't click on them but can see them in the log
-    Add text if mybookings and notification pages are empty "no bookings yet" etc
-    Add notification
     Account page - view notifications, log out, view account info
-    mybookings and requests filter system / hide cancelled and past bookings, show by room (?)
     potentially simplify code?
     Dark theme or tablet layout
-    Profile page - implement updating details and deleting account
-    Implement threads?
+    Implement threads - loading screens
+
+    // TODO: red notif badge when new requests & notifications
+    // TODO: if a room has one or more requests, make it bold / highlighted so it is easy to see
+
+    If bookings are older than today, archive / delete from my bookings page?
+    Implement filter and history?
 
 
     CHANGES MADE TO INITIAL PLAN:

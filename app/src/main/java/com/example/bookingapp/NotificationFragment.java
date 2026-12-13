@@ -4,6 +4,7 @@ import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -27,9 +28,19 @@ public class NotificationFragment extends Fragment {
 
         UserDataModel user = UserSession.getInstance().getCurrentUser();
         String userId = (user != null) ? user.get_id() : "1";
+        boolean isManager = UserSession.getInstance().isManager();
 
         DatabaseHelper db = new DatabaseHelper(requireContext());
-        List<NotificationDataModel> notifications = db.getUserNotifications(userId);
+        List<NotificationDataModel> notifications = db.getUserNotifications(userId, isManager);
+
+        TextView empty = view.findViewById(R.id.notificationmessage);
+        if (notifications.isEmpty()) {
+            empty.setVisibility(View.VISIBLE);
+            recyclerView.setVisibility(View.GONE);
+        } else {
+            empty.setVisibility(View.GONE);
+            recyclerView.setVisibility(View.VISIBLE);
+        }
 
         NotificationAdapter adapter = new NotificationAdapter(notifications);
         recyclerView.setAdapter(adapter);

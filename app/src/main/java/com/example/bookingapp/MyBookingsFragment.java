@@ -4,6 +4,7 @@ import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -31,6 +32,15 @@ public class MyBookingsFragment extends Fragment {
 
         DatabaseHelper db = new DatabaseHelper(requireContext());
         List<BookingDataModel> myBookings = db.getUserBookings(_id);
+
+        TextView empty = view.findViewById(R.id.notificationmessage2);
+        if (myBookings.isEmpty()) {
+            empty.setVisibility(View.VISIBLE);
+            recyclerView.setVisibility(View.GONE);
+        } else {
+            empty.setVisibility(View.GONE);
+            recyclerView.setVisibility(View.VISIBLE);
+        }
 
         BookingAdapter adapter = new BookingAdapter(myBookings, booking -> { // See BookingAdapter. Gets data and passes it to openBookingDetails
             openBookingDetails(booking);

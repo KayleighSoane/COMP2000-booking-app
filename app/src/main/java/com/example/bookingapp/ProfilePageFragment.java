@@ -34,7 +34,7 @@ public class ProfilePageFragment extends Fragment {
         View viewNotifications = view.findViewById(R.id.viewnotifications);
         View editProfile = view.findViewById(R.id.editprofile);
         View logout = view.findViewById(R.id.logout);
-// TODO: Profile page and notification system
+
         if (viewNotifications != null) {
             viewNotifications.setOnClickListener(v -> {
                 getParentFragmentManager().beginTransaction()

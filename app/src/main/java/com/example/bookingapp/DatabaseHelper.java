@@ -8,9 +8,12 @@ import android.database.sqlite.SQLiteOpenHelper;
 
 import androidx.annotation.Nullable;
 
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 
 public class DatabaseHelper extends SQLiteOpenHelper {
@@ -212,7 +215,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
     public List<BookingDataModel> getUserBookings(String userId) {
         List<BookingDataModel> list = new ArrayList<>();
         SQLiteDatabase db = this.getReadableDatabase();
-        String query = "SELECT * FROM " + TABLE_BOOKINGS + " WHERE user_id = ? ORDER BY date DESC, time DESC"; // order by date and time descending"
+        String query = "SELECT * FROM " + TABLE_BOOKINGS + " WHERE user_id = ? ORDER BY date DESC, time DESC"; // order by date and time descending
         Cursor cursor = db.rawQuery(query, new String[]{String.valueOf(userId)});
 
         if (cursor.moveToFirst()) {
@@ -309,23 +312,56 @@ public class DatabaseHelper extends SQLiteOpenHelper {
     }
 
     // show existing notifications
-    public List<NotificationDataModel> getUserNotifications(String userId) {
+    public List<NotificationDataModel> getUserNotifications(String userId, boolean isManager) {
         List<NotificationDataModel> list = new ArrayList<>();
         SQLiteDatabase db = this.getReadableDatabase();
-        Cursor cursor = db.rawQuery("SELECT * FROM " + TABLE_NOTIFICATIONS + " WHERE user_id = ? ORDER BY notification_id DESC", new String[]{String.valueOf(userId)});
+        SimpleDateFormat df = new SimpleDateFormat("d MMM HH:mm", Locale.getDefault());
+        String timestamp = df.format(new Date()); // get current date and time for notification
 
-        if (cursor.moveToFirst()) {
-            do {
-                list.add(new NotificationDataModel(
-                        cursor.getInt(0), // notificationid
-                        cursor.getString(1), // userid
-                        cursor.getString(2), // title
-                        cursor.getString(3), // message
-                        cursor.getString(4) // timestamp
-                ));
-            } while (cursor.moveToNext());
+        if (isManager) { // manager's notifications will be new pending requests
+            String query = "SELECT * FROM " + TABLE_BOOKINGS + " WHERE status = 'Pending' ORDER BY booking_id DESC";
+            Cursor cursor = db.rawQuery(query, null);
+
+            if (cursor.moveToFirst()) {
+                do {
+                    int bookingId = cursor.getInt(0);
+                    String roomName = cursor.getString(2);
+                    String firstname = cursor.getString(5);
+                    String lastname = cursor.getString(6);
+                    String date = cursor.getString(7);
+                    String time = cursor.getString(8);
+
+                    String title = "New Request";
+                    String message = firstname + " " + lastname + " requested " + roomName + " on " + date + " at " + time;
+
+                    list.add(new NotificationDataModel(
+                            bookingId,
+                            "manager",
+                            title,
+                            message,
+                            timestamp
+                    ));
+                } while (cursor.moveToNext());
+            }
+            cursor.close();
+
+        } else {
+
+            Cursor cursor = db.rawQuery("SELECT * FROM " + TABLE_NOTIFICATIONS + " WHERE user_id = ? ORDER BY notification_id DESC", new String[]{String.valueOf(userId)});
+
+            if (cursor.moveToFirst()) {
+                do {
+                    list.add(new NotificationDataModel(
+                            cursor.getInt(0), // notificationid
+                            cursor.getString(1), // userid
+                            cursor.getString(2), // title
+                            cursor.getString(3), // message
+                            cursor.getString(4) // timestamp
+                    ));
+                } while (cursor.moveToNext());
+            }
+            cursor.close();
         }
-        cursor.close();
         return list;
     }
 
