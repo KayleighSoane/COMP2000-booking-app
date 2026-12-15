@@ -50,4 +50,8 @@ public class MainRoomsFragment extends Fragment {
                     .addToBackStack(null)
                     .commit();
     }
+
+    // TODO: implement threading
+    //       fetching rooms from database can be done on background thread
+    //       show loading spinner while fetching
 }

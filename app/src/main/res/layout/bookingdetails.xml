@@ -31,7 +31,7 @@
         app:layout_constraintTop_toBottomOf="@id/vbHeaderTitle" />
 
     <ImageButton
-        android:id="@+id/backbut2"
+        android:id="@+id/bookdetback"
         android:layout_width="60dp"
         android:layout_height="48dp"
         android:layout_margin="5dp"
@@ -52,7 +52,7 @@
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/backbut2"
+        app:layout_constraintTop_toBottomOf="@id/bookdetback"
         app:layout_constraintWidth_max="800dp">
 
         <ImageView
@@ -172,7 +172,7 @@
             android:textSize="16sp" />
 
         <Button
-            android:id="@+id/button2"
+            android:id="@+id/cancelbookbut"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_gravity="center_horizontal"

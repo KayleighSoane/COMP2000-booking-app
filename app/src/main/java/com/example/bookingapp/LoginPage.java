@@ -27,9 +27,9 @@ public class LoginPage extends AppCompatActivity {
             return insets;
         });
 
-        EditText emailInput = findViewById(R.id.editTextTextEmailAddress);
-        EditText passwordInput = findViewById(R.id.editTextTextPassword);
-        Button btnLogIn = findViewById(R.id.button);
+        EditText emailInput = findViewById(R.id.inputemail);
+        EditText passwordInput = findViewById(R.id.inputpassword);
+        Button btnLogIn = findViewById(R.id.loginbut);
 
         btnLogIn.setOnClickListener(v -> {
             String email = emailInput.getText().toString().trim();
@@ -41,11 +41,12 @@ public class LoginPage extends AppCompatActivity {
             }
 
             // user authentication
+            // UserApiConnection includes functions for accessing authentication API
             UserApiConnection api = new UserApiConnection(LoginPage.this);
-            api.authenticate(email, password, new UserApiConnection.AuthCallback() { // defining authcallback below
+            api.authenticate(email, password, new UserApiConnection.AuthCallback() {
                 @Override
                 public void onSuccess(UserDataModel user) {
-                    UserSession.getInstance().setCurrentUser(user); // set user in session
+                    UserSession.getInstance().setCurrentUser(user);
                     Toast.makeText(LoginPage.this, "Welcome " + user.getFirstname(), Toast.LENGTH_SHORT).show();
 
                     Intent intent = new Intent(LoginPage.this, MainActivity.class);
@@ -61,6 +62,12 @@ public class LoginPage extends AppCompatActivity {
             });
 
         });
+
+        // TODO: implement threading & loading screen
+        //       loading spinner after button press
+        //       disable button after it has been pressed
+        //       perform API call on background thread
+        //       when response returned (including fail) hide loading spinner, re-enable button again
 
     }
 }

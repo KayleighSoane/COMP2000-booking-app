@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:id="@+id/protobooking"
+    android:id="@+id/bookingtemp"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:layout_margin="10dp"
@@ -24,7 +24,7 @@
             android:orientation="vertical">
 
             <TextView
-                android:id="@+id/textView19"
+                android:id="@+id/bookingtempdate"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:padding="8dp"
@@ -32,7 +32,7 @@
                 android:textSize="20sp" />
 
             <TextView
-                android:id="@+id/textView18"
+                android:id="@+id/bookingtemptime"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:paddingStart="8dp"
@@ -40,17 +40,17 @@
                 android:textSize="16sp" />
 
             <TextView
-                android:id="@+id/textView14"
+                android:id="@+id/bookingtempname"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:padding="8dp"
-                android:text="Room 3"
+                android:text="Room Name"
                 android:textSize="16sp" />
 
         </LinearLayout>
 
         <TextView
-            android:id="@+id/textView20"
+            android:id="@+id/bookingtempstatus"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_gravity="bottom|end"

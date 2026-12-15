@@ -1,5 +1,6 @@
 package com.example.bookingapp;
 
+import android.graphics.Typeface;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -8,6 +9,8 @@ import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
+
+import com.google.android.material.card.MaterialCardView;
 
 import java.util.List;
 
@@ -78,9 +81,17 @@ public class RoomAdapter extends RecyclerView.Adapter<RoomAdapter.RoomViewHolder
     public void onBindViewHolder(@NonNull RoomViewHolder holder, int position) {
         RoomDataModel room = roomList.get(position);
         holder.tvTitle.setText(room.getRoomName());
+        MaterialCardView card = holder.itemView.findViewById(R.id.reqroomcard);
+        int count = room.getRoomRequestCount();
 
         if (isRequestsPage) {
-            holder.tvSubtitle.setText(room.getRoomRequestCount() + " requests"); // if requests page opened, show request count
+            if (count == 1) holder.tvSubtitle.setText(count + " request"); // if only one request, show request, not plural
+            else holder.tvSubtitle.setText(count + " requests"); // if requests page opened, show request count
+
+            if (room.getRoomRequestCount() > 0) {
+                holder.tvSubtitle.setTypeface(null, Typeface.BOLD);
+                card.setStrokeWidth(6);
+            }
         } else {
             if (holder.tvTypetitle != null) {
                 holder.tvTypetitle.setText(room.getRoomType()); }

@@ -1,5 +1,6 @@
 package com.example.bookingapp;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -9,8 +10,7 @@ import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
-
-import com.google.android.material.card.MaterialCardView;
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 
 public class ProfilePageFragment extends Fragment {
 
@@ -45,11 +45,29 @@ public class ProfilePageFragment extends Fragment {
         }
 
         editProfile.setOnClickListener(v -> {
-            // Edit profile
+            // TODO: implement edit profile
+            // leave for now - not sure if it is necessary for coursework
+            // open new fragment with edit profile
+            // edit profile needs to call API to get user data
+            // needs to format as JSON and call API to update user data
+            // include threads for fetching and updating user data
         });
 
         logout.setOnClickListener(v -> {
-            // Log out
+            // show confirmation dialog
+            new MaterialAlertDialogBuilder(requireContext()) // alert popup in java, not xml. has built-in methods for animation, styling and accessibility
+                    .setTitle("Log out")
+                    .setMessage("Are you sure you want to log out?\nYou will be redirected to the login page.")
+                    .setPositiveButton("Yes", (dialog, which) -> {
+                        UserSession.getInstance().logout();
+                        Intent intent = new Intent(requireContext(), LoginPage.class); // login page is an activity, not a fragment
+                        startActivity(intent);
+                        requireActivity().finish(); // closes MainActivity (hosting the fragment) completely
+                        })
+                    .setNegativeButton("No", (dialog, which) -> {
+                        dialog.dismiss();
+                    })
+                    .show();
         });
 
 

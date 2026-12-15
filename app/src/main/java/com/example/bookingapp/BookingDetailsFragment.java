@@ -59,14 +59,14 @@ public class BookingDetailsFragment extends Fragment {
             if (bookingstatus != null) { bookingstatus.setText(booking.getBookingStatus()); }
         }
 
-        ImageButton backButton = view.findViewById(R.id.backbut2);
+        ImageButton backButton = view.findViewById(R.id.bookdetback);
         if (backButton != null) {
             backButton.setOnClickListener(v -> {
                 getParentFragmentManager().popBackStack(); // go back to previous fragment if back button pressed
             });
         }
 
-        Button btnCancelBooking = view.findViewById(R.id.button2);
+        Button btnCancelBooking = view.findViewById(R.id.cancelbookbut);
         if (btnCancelBooking != null) {
             btnCancelBooking.setOnClickListener(v -> {
                 showCancelBottomSheet(booking, db);

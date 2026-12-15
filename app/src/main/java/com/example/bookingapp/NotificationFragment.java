@@ -4,6 +4,7 @@ import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.ImageButton;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
@@ -40,6 +41,13 @@ public class NotificationFragment extends Fragment {
         } else {
             empty.setVisibility(View.GONE);
             recyclerView.setVisibility(View.VISIBLE);
+        }
+
+        ImageButton backButton = view.findViewById(R.id.notifback);
+        if (backButton != null) {
+            backButton.setOnClickListener(v -> {
+                getParentFragmentManager().popBackStack(); // go back to previous fragment if back button pressed
+            });
         }
 
         NotificationAdapter adapter = new NotificationAdapter(notifications);

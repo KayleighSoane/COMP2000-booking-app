@@ -37,10 +37,10 @@ public class BookingAdapter extends RecyclerView.Adapter<BookingAdapter.BookingV
         public BookingViewHolder(@NonNull View itemView) {
             super(itemView);
             cardView = (MaterialCardView) itemView;
-            tvRoom = itemView.findViewById(R.id.textView14);
-            tvDate = itemView.findViewById(R.id.textView19);
-            tvTime = itemView.findViewById(R.id.textView18);
-            tvStatus = itemView.findViewById(R.id.textView20);
+            tvRoom = itemView.findViewById(R.id.bookingtempname);
+            tvDate = itemView.findViewById(R.id.bookingtempdate);
+            tvTime = itemView.findViewById(R.id.bookingtemptime);
+            tvStatus = itemView.findViewById(R.id.bookingtempstatus);
         }
     }
 

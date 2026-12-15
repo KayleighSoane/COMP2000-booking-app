@@ -40,7 +40,7 @@ public class RequestsPageFragment extends Fragment {
         RecyclerView recyclerView = view.findViewById(R.id.reqrecyclerView);
         recyclerView.setLayoutManager(new LinearLayoutManager(requireContext())); // requirecontext so it can use the fragment's context
 
-        ImageButton backButton = view.findViewById(R.id.backbtn2);
+        ImageButton backButton = view.findViewById(R.id.reqback);
         if (backButton != null) {
             backButton.setOnClickListener(v -> {
                 getParentFragmentManager().popBackStack(); // go back to previous fragment if back button pressed

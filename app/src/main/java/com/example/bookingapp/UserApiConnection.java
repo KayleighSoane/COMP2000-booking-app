@@ -26,9 +26,9 @@ public class UserApiConnection {
     private final RequestQueue requestQueue;
 
     // take user's entered credentials, check if they exist in the API database
-    public interface AuthCallback {
-        void onSuccess(UserDataModel user); // if user exists, return user data
-        void onError(String errorMessage); // if user doesn't exist, return error message
+    public interface AuthCallback { // observer interface. notifies loginpage.java when API call changes state (finishes).
+        void onSuccess(UserDataModel user); // if user exists and user is returned, onSuccess is called
+        void onError(String errorMessage); // if user doesn't exist, and error is returned, onError is called
     }
 
     public UserApiConnection(Context context) {

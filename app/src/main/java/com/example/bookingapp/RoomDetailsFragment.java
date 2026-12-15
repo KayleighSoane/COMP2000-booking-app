@@ -45,7 +45,7 @@ public class RoomDetailsFragment extends Fragment {
             if (roomincludes != null) { roomincludes.setText(room.getRoomIncludes()); }
         }
 
-        ImageButton backButton = view.findViewById(R.id.backbtn);
+        ImageButton backButton = view.findViewById(R.id.roomdetback);
         if (backButton != null) {
             backButton.setOnClickListener(v -> {
                 getParentFragmentManager().popBackStack(); // go back to previous fragment
