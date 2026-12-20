@@ -110,7 +110,6 @@ public class BookingDetailsFragment extends Fragment {
             });
 
         }
-// TODO : implement cancellation reason
         bottomSheetDialog.show();
     }
 }

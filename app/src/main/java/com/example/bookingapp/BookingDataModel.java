@@ -13,6 +13,7 @@ public class BookingDataModel {
     private String bookingreason;
     private String bookingstatus; // will include pending, no need for requests table
 
+
     public BookingDataModel(int bookingid, int roomid, String roomname, int roomimage, String _id, String userfirstname, String userlastname, String bookingdate, String bookingtime, String bookingreason, String bookingstatus) {
         this.bookingid = bookingid; // for existing bookings
         this.roomid = roomid;
@@ -39,8 +40,8 @@ public class BookingDataModel {
         this.bookingtime = bookingtime;
         this.bookingreason = bookingreason;
         this.bookingstatus = bookingstatus;
-
     }
+
 
     public int getBookingId() { return bookingid; }
     public int getRoomId() { return roomid; }

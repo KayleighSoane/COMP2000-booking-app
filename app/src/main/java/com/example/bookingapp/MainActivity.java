@@ -52,4 +52,11 @@ public class MainActivity extends AppCompatActivity {
                 .replace(R.id.fragmentContainer, fragment)
                 .commit();
     }
+
+    public void replaceFragment(Fragment fragment) { // one method to replace fragments so I don't have to rewrite it in every fragment
+        getSupportFragmentManager().beginTransaction()
+                .replace(R.id.fragmentContainer, fragment)
+                .addToBackStack(null)
+                .commit();
+    }
 }

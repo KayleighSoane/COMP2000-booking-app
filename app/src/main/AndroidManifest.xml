@@ -40,9 +40,34 @@
         Lecturer linked Figma course on dle - can we use it?
         potentially simplify code? ensure it aligns with coursework teachings
         tablet layout
-        Implement threads - loading screens
-        Identify design patterns / methods - singleton, factory, builder, adapter / wrapper, observer, MVC,
-        Reinforce SOLID principles
+        Implement factory method for fragments
+
+        Factory (Creational):
+        Singleton (Creational): in usersession. Only one instance of usersession can exist in memory.
+        Adapter (Structural): All adapter files that connect card templates to display raw data as visual card views.
+        Observer (Behavioural): Click listeners and UserApiConnection onSuccess and onError. notify other classes when data changes / events occur.
+
+        SOLID:
+        S - class should have only one job. reduces dependencies.
+            - UserApiConnection only handles REST API communication
+            - DatabaseHelper only handles database operations
+            - Adapters only handle displaying data to respective cards
+            - UserSession only manages active user in memory
+
+        O - entities should be extendable without changing or breaking existing code
+            - RoomAdapter is extended to support both normal room cards and request room cards
+            - Notification methods were added to DataBase helper without affecting other existing methods
+
+        L -  a child class must be able to replace its parent class without error.
+            - In mainactivity, any fragment subclass can be passed into loadfragment() without error
+
+        I - classes should implement methods that the interface doesn't need. time and memory efficient
+            - Adapters have onclick listeners that carry out specific methods
+            - UserApiConnection has 2 specific methods - success and error
+
+        D - High-level classes shouldn't hardcode direct connections to others, they should connect through the interface
+            - Roomadapter doesnt contain a direct hardcoded connection to mainroomsfragment. Instead relies on click listener.
+              Means roomadapter can be used anywhere in the app such as requestroomsfragment.
 
     // TODO: red notif badge when new requests & notifications?
 

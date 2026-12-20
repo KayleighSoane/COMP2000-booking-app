@@ -21,7 +21,6 @@ public class MainRoomsFragment extends Fragment {
     private RecyclerView recyclerView; // declare here so accessible in thread class
     private ProgressBar progressBar;
 
-
     @Nullable // fragment can be null
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
@@ -57,19 +56,12 @@ public class MainRoomsFragment extends Fragment {
     }
 
     private void openRoomDetails(RoomDataModel room) { // assigns values to roomdetails fragment
-            Bundle args = new Bundle();
-            args.putInt("roomId", room.getRoomId()); // only pass room id to roomdetailspage, get rest from database
+        Bundle args = new Bundle();
+        args.putInt("roomId", room.getRoomId()); // only pass room id to roomdetailspage, get rest from database
 
-            RoomDetailsFragment detailsFragment = new RoomDetailsFragment(); // passes data to roomdetailsfragment
-            detailsFragment.setArguments(args);
+        RoomDetailsFragment detailsFragment = new RoomDetailsFragment(); // passes data to roomdetailsfragment
+        detailsFragment.setArguments(args);
 
-            getParentFragmentManager().beginTransaction()
-                    .replace(R.id.fragmentContainer, detailsFragment)
-                    .addToBackStack(null)
-                    .commit();
+        ((MainActivity) requireActivity()).replaceFragment(detailsFragment); // replace fragment with roomdetailsfragment)
     }
-
-    // TODO: implement threading
-    //       fetching rooms from database can be done on background thread
-    //       show loading spinner while fetching
 }

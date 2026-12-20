@@ -36,10 +36,7 @@ public class ProfilePageFragment extends Fragment {
 
         if (viewNotifications != null) {
             viewNotifications.setOnClickListener(v -> {
-                getParentFragmentManager().beginTransaction()
-                        .replace(R.id.fragmentContainer, new NotificationFragment())
-                        .addToBackStack(null)
-                        .commit();
+                ((MainActivity) requireActivity()).replaceFragment(new NotificationFragment());
             });
         }
 

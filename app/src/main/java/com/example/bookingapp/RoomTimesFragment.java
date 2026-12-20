@@ -48,7 +48,7 @@ public class RoomTimesFragment extends Fragment {
         }
         if (selectedDate != null && date != null) date.setText(selectedDate); // date chosen from calendar on previous page
 
-        ImageButton backButton = view.findViewById(R.id.backbut);
+        ImageButton backButton = view.findViewById(R.id.roomtimback);
         if (backButton != null) {
             backButton.setOnClickListener(v -> {
                 getParentFragmentManager().popBackStack(); // go back to previous fragment if back button pressed
@@ -97,10 +97,7 @@ public class RoomTimesFragment extends Fragment {
                         BookingDetailsFragment detailsFragment = new BookingDetailsFragment();
                         detailsFragment.setArguments(args);
 
-                        getParentFragmentManager().beginTransaction()
-                                .replace(R.id.fragmentContainer, detailsFragment)
-                                .addToBackStack(null)
-                                .commit();
+                        ((MainActivity) requireActivity()).replaceFragment(detailsFragment);
                     });
 
                 } else {

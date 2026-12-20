@@ -84,10 +84,7 @@ public class MyBookingsFragment extends Fragment {
 
         BookingDetailsFragment detailsFragment = new BookingDetailsFragment();
         detailsFragment.setArguments(args); // pass data to bookingdetails fragment
-
-        getParentFragmentManager().beginTransaction()
-                .replace(R.id.fragmentContainer, detailsFragment)
-                .addToBackStack(null) // allows user to go back to previous fragment
-                .commit();
+        
+        ((MainActivity) requireActivity()).replaceFragment(detailsFragment); // replace fragment with bookingdetails fragment
     }
 }

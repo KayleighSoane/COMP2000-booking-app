@@ -54,23 +54,20 @@ public class RoomDetailsFragment extends Fragment {
 
         CalendarView calendarView = view.findViewById(R.id.calendarView);
         calendarView.setOnDateChangeListener ((view1, year, month, dayOfMonth) -> {
-                Calendar cal = Calendar.getInstance();
-                cal.set(year, month, dayOfMonth);
+            Calendar cal = Calendar.getInstance();
+            cal.set(year, month, dayOfMonth);
 
-                SimpleDateFormat formatter = new SimpleDateFormat("EEE d MMMM", Locale.getDefault()); // output date as day, number, month
-                String selectedDate = formatter.format(cal.getTime()); // get date from calendar
+            SimpleDateFormat formatter = new SimpleDateFormat("EEE d MMMM", Locale.getDefault()); // output date as day, number, month
+            String selectedDate = formatter.format(cal.getTime()); // get date from calendar
 
-                Bundle timeArgs = new Bundle();
-                timeArgs.putInt("roomId", roomId); // pass roomid to bookingtimes fragment
-                timeArgs.putString("selectedDate", selectedDate);
+            Bundle timeArgs = new Bundle();
+            timeArgs.putInt("roomId", roomId); // pass roomid to bookingtimes fragment
+            timeArgs.putString("selectedDate", selectedDate);
 
-                RoomTimesFragment timesFragment = new RoomTimesFragment();
-                timesFragment.setArguments(timeArgs); // pass calendar data to bookingtimes fragment
+            RoomTimesFragment timesFragment = new RoomTimesFragment();
+            timesFragment.setArguments(timeArgs); // pass calendar data to bookingtimes fragment
 
-                getParentFragmentManager().beginTransaction()
-                        .replace(R.id.fragmentContainer, timesFragment)
-                        .addToBackStack(null)
-                        .commit();
+            ((MainActivity) requireActivity()).replaceFragment(timesFragment); // replace fragment with bookingtimes fragment
         });
 
         return view;

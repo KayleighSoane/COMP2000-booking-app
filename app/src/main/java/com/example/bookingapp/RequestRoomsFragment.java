@@ -63,10 +63,7 @@ public class RequestRoomsFragment extends Fragment {
             RequestsPageFragment detailsFragment = new RequestsPageFragment();
             detailsFragment.setArguments(args); // send data to requestspagefragment / go to requestspage fragment
 
-            getParentFragmentManager().beginTransaction()
-                    .replace(R.id.fragmentContainer, detailsFragment)
-                    .addToBackStack(null)
-                    .commit();
+            ((MainActivity) requireActivity()).replaceFragment(detailsFragment);
 
     }
 }
