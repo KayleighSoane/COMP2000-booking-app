@@ -3,19 +3,15 @@ package com.example.bookingapp;
 import android.content.Context;
 import android.util.Log;
 
-import androidx.appcompat.app.AppCompatActivity;
 
 import com.android.volley.Request;
 import com.android.volley.RequestQueue;
-import com.android.volley.toolbox.JsonArrayRequest;
 import com.android.volley.toolbox.JsonObjectRequest;
-import com.android.volley.toolbox.JsonRequest;
 import com.android.volley.toolbox.Volley;
 import com.google.gson.Gson;
 import com.google.gson.reflect.TypeToken;
 
 import org.json.JSONArray;
-import org.json.JSONObject;
 
 import java.lang.reflect.Type;
 import java.util.List;
@@ -32,7 +28,7 @@ public class UserApiConnection {
     }
 
     public UserApiConnection(Context context) {
-        this.requestQueue = Volley.newRequestQueue(context.getApplicationContext());
+        this.requestQueue = Volley.newRequestQueue(context.getApplicationContext()); // volley requestqueue handles authentication in background thread
     }
 
     public void authenticate(String email, String password, AuthCallback callback) {

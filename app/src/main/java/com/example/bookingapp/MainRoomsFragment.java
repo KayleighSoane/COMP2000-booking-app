@@ -4,6 +4,7 @@ import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.ProgressBar;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -17,25 +18,42 @@ public class MainRoomsFragment extends Fragment {
 
     public MainRoomsFragment() {} // empty constructor required for fragment
 
+    private RecyclerView recyclerView; // declare here so accessible in thread class
+    private ProgressBar progressBar;
+
+
     @Nullable // fragment can be null
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
-            View view = inflater.inflate(R.layout.mainrooms, container, false);
+        View view = inflater.inflate(R.layout.mainrooms, container, false);
 
-            // recyclerview
-            RecyclerView recyclerView = view.findViewById(R.id.bookingcardrecycler);
-            recyclerView.setLayoutManager(new LinearLayoutManager(requireContext())); // requirecontext so it can use the fragment's context
+        // recyclerview
+        recyclerView = view.findViewById(R.id.bookingcardrecycler);
+        recyclerView.setLayoutManager(new LinearLayoutManager(requireContext())); // requirecontext so it can use the fragment's context
+        progressBar = view.findViewById(R.id.progressBar2);
 
-            // query database for rooms
+        if (progressBar != null) progressBar.setVisibility(View.VISIBLE);
+
+        FetchRooms fetchRooms = new FetchRooms();
+        fetchRooms.start();
+
+        return view;
+    }
+
+    private class FetchRooms extends Thread { // moved fetch rooms db query into separate thread to load in background
+        @Override
+        public void run() {
             DatabaseHelper db = new DatabaseHelper(requireContext());
             List<RoomDataModel> rooms = db.getAllRooms();
 
-            RoomAdapter adapter = new RoomAdapter(rooms, room -> {
-                openRoomDetails(room);
-            });
-
-            recyclerView.setAdapter(adapter);
-            return view;
+            if (getActivity() != null) {
+                requireActivity().runOnUiThread(() -> {
+                    if (progressBar != null) progressBar.setVisibility(View.GONE);
+                    RoomAdapter adapter = new RoomAdapter(rooms, room -> openRoomDetails(room));
+                    recyclerView.setAdapter(adapter);
+                });
+            }
+        }
     }
 
     private void openRoomDetails(RoomDataModel room) { // assigns values to roomdetails fragment

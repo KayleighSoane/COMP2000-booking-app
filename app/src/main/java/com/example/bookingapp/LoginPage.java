@@ -3,8 +3,10 @@ package com.example.bookingapp;
 import android.os.Bundle;
 import android.content.Intent;
 import android.util.Log;
+import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.ProgressBar;
 import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
@@ -21,6 +23,7 @@ public class LoginPage extends AppCompatActivity {
         EdgeToEdge.enable(this);
         setContentView(R.layout.loginpage);
 
+        // window insets - stops app from covering android widgets e.g battery, time
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
@@ -30,6 +33,7 @@ public class LoginPage extends AppCompatActivity {
         EditText emailInput = findViewById(R.id.inputemail);
         EditText passwordInput = findViewById(R.id.inputpassword);
         Button btnLogIn = findViewById(R.id.loginbut);
+        ProgressBar progressBar = findViewById(R.id.progressBar);
 
         btnLogIn.setOnClickListener(v -> {
             String email = emailInput.getText().toString().trim();
@@ -40,13 +44,18 @@ public class LoginPage extends AppCompatActivity {
                 return;
             }
 
+            if (progressBar != null) progressBar.setVisibility(View.VISIBLE);
+            btnLogIn.setEnabled(false); // don't let user press login again while loading
+
             // user authentication
             // UserApiConnection includes functions for accessing authentication API
             UserApiConnection api = new UserApiConnection(LoginPage.this);
             api.authenticate(email, password, new UserApiConnection.AuthCallback() {
                 @Override
                 public void onSuccess(UserDataModel user) {
+                    if (progressBar != null) progressBar.setVisibility(View.GONE);
                     UserSession.getInstance().setCurrentUser(user);
+
                     Toast.makeText(LoginPage.this, "Welcome " + user.getFirstname(), Toast.LENGTH_SHORT).show();
 
                     Intent intent = new Intent(LoginPage.this, MainActivity.class);
@@ -56,19 +65,15 @@ public class LoginPage extends AppCompatActivity {
 
                 @Override
                 public void onError(String errorMessage) {
+                    if (progressBar != null) progressBar.setVisibility(View.GONE);
+                    btnLogIn.setEnabled(true);
+
                     Toast.makeText(LoginPage.this, errorMessage, Toast.LENGTH_SHORT).show();
                     Log.e("LoginPage", errorMessage);
                 }
             });
 
         });
-
-        // TODO: implement threading & loading screen
-        //       loading spinner after button press
-        //       disable button after it has been pressed
-        //       perform API call on background thread
-        //       when response returned (including fail) hide loading spinner, re-enable button again
-
     }
 }
 

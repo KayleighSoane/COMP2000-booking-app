@@ -4,6 +4,7 @@ import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.ProgressBar;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -17,23 +18,42 @@ public class RequestRoomsFragment extends Fragment {
 
     public RequestRoomsFragment() {} // empty constructor required for fragment
 
+    private RecyclerView recyclerView;
+    private ProgressBar progressBar;
+
     @Nullable // fragment can be null
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
         View view = inflater.inflate(R.layout.requestrooms, container, false);
 
-        RecyclerView recyclerView = view.findViewById(R.id.reqrecyclerView);
+        recyclerView = view.findViewById(R.id.reqrecyclerView);
         recyclerView.setLayoutManager(new GridLayoutManager(requireContext(), 2)); // sets 2 columns
+        progressBar = view.findViewById(R.id.progressBar4);
 
-        DatabaseHelper db = new DatabaseHelper(requireContext());
-        List<RoomDataModel> roomRequests = db.getAllRooms();
+        if (progressBar != null) progressBar.setVisibility(View.VISIBLE);
 
-        RoomAdapter adapter = new RoomAdapter(roomRequests, true, room -> {
-            requestRooms(room);
-        });
+        FetchRequests fetchRequests = new FetchRequests();
+        fetchRequests.start();
 
-        recyclerView.setAdapter(adapter); // binds adapter to recycler view so android can render the cards
         return view;
+    }
+
+    private class FetchRequests extends Thread {
+        @Override
+        public void run() {
+            DatabaseHelper db = new DatabaseHelper(requireContext());
+            List<RoomDataModel> roomRequests = db.getAllRooms();
+
+            if (getActivity() != null) {
+                requireActivity().runOnUiThread(() -> {
+                    if (progressBar != null) progressBar.setVisibility(View.GONE);
+                    RoomAdapter adapter = new RoomAdapter(roomRequests, true, room -> {
+                        requestRooms(room);
+                    });
+                    recyclerView.setAdapter(adapter);
+                });
+                }
+        }
     }
 
     private void requestRooms(RoomDataModel room) {

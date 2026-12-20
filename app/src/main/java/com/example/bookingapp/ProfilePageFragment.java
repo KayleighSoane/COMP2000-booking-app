@@ -32,7 +32,6 @@ public class ProfilePageFragment extends Fragment {
 
         // identify cards and set listeners
         View viewNotifications = view.findViewById(R.id.viewnotifications);
-        View editProfile = view.findViewById(R.id.editprofile);
         View logout = view.findViewById(R.id.logout);
 
         if (viewNotifications != null) {
@@ -43,15 +42,6 @@ public class ProfilePageFragment extends Fragment {
                         .commit();
             });
         }
-
-        editProfile.setOnClickListener(v -> {
-            // TODO: implement edit profile
-            // leave for now - not sure if it is necessary for coursework
-            // open new fragment with edit profile
-            // edit profile needs to call API to get user data
-            // needs to format as JSON and call API to update user data
-            // include threads for fetching and updating user data
-        });
 
         logout.setOnClickListener(v -> {
             // show confirmation dialog

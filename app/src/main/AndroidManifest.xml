@@ -35,17 +35,16 @@
 
     TODO: Task checklist
         Add cancellation and rejection reasons to cards?
-        Profile page - edit profile
         App logo on login page
         update UI - accessibility, design principles. Check NNgroup on youtube
         Lecturer linked Figma course on dle - can we use it?
         potentially simplify code? ensure it aligns with coursework teachings
-        Dark theme or tablet layout
+        tablet layout
         Implement threads - loading screens
         Identify design patterns / methods - singleton, factory, builder, adapter / wrapper, observer, MVC,
         Reinforce SOLID principles
 
-    // TODO: red notif badge when new requests & notifications
+    // TODO: red notif badge when new requests & notifications?
 
     If bookings are older than today, archive / delete from my bookings page?
     Implement filter and history?
@@ -54,7 +53,6 @@
     CHANGES MADE TO INITIAL PLAN:
     changed booking slots to 30 min intervals
     changed room card layout, size was unnecessary
-    get rid of tablet layouts, make dark theme instead?
         tablet layout may be easier now with fragments
     simplify booking function -
         too complicated for this coursework. Select one chip, no in-betweens
