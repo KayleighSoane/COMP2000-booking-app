@@ -53,7 +53,8 @@ public class MainActivity extends AppCompatActivity {
                 .commit();
     }
 
-    public void replaceFragment(Fragment fragment) { // one method to replace fragments so I don't have to rewrite it in every fragment
+    public void replaceFragment(Fragment fragment) { // one method to replace fragments, so I don't have to rewrite it in every fragment
+        // load all fragment in single fragment in phone layout
         getSupportFragmentManager().beginTransaction()
                 .replace(R.id.fragmentContainer, fragment)
                 .addToBackStack(null)

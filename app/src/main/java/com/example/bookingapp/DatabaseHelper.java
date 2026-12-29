@@ -214,7 +214,13 @@ public class DatabaseHelper extends SQLiteOpenHelper {
 
     public List<BookingDataModel> getUserBookings(String userId) {
         List<BookingDataModel> list = new ArrayList<>();
-        SQLiteDatabase db = this.getReadableDatabase();
+        SQLiteDatabase db = this.getWritableDatabase(); // allow database to change status to expired
+
+        // checks and updates expired bookings before displaying them
+        SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd", Locale.getDefault());
+        String today = sdf.format(new Date());
+        db.execSQL("UPDATE " + TABLE_BOOKINGS + " SET status = 'Expired' WHERE date < ? AND status = 'Approved'", new String[]{today});
+
         String query = "SELECT * FROM " + TABLE_BOOKINGS + " WHERE user_id = ? ORDER BY date DESC, time DESC"; // order by date and time descending
         Cursor cursor = db.rawQuery(query, new String[]{String.valueOf(userId)});
 
@@ -233,6 +239,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
                         cursor.getString(9), // reason
                         cursor.getString(10) // status
                 );
+
                 list.add(booking);
             } while (cursor.moveToNext());
         }
@@ -315,8 +322,6 @@ public class DatabaseHelper extends SQLiteOpenHelper {
     public List<NotificationDataModel> getUserNotifications(String userId, boolean isManager) {
         List<NotificationDataModel> list = new ArrayList<>();
         SQLiteDatabase db = this.getReadableDatabase();
-        SimpleDateFormat df = new SimpleDateFormat("d MMM HH:mm", Locale.getDefault());
-        String timestamp = df.format(new Date()); // get current date and time for notification
 
         if (isManager) { // manager's notifications will be new pending requests
             String query = "SELECT * FROM " + TABLE_BOOKINGS + " WHERE status = 'Pending' ORDER BY booking_id DESC";
@@ -339,7 +344,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
                             "manager",
                             title,
                             message,
-                            timestamp
+                            date
                     ));
                 } while (cursor.moveToNext());
             }

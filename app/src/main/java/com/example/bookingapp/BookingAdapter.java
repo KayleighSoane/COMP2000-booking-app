@@ -82,6 +82,12 @@ public class BookingAdapter extends RecyclerView.Adapter<BookingAdapter.BookingV
             holder.itemView.setOnClickListener(null); // disable click listener for cancelled bookings
             holder.itemView.setClickable(false); // disable click listener for cancelled bookings
             holder.itemView.setAlpha(0.5f); // dim the card to show its unavailability
+
+        } else if ("Expired".equalsIgnoreCase(status)) {
+            holder.cardView.setStrokeColor(context.getResources().getColor(R.color.grey));
+            holder.tvStatus.setTextColor(context.getResources().getColor(R.color.grey));
+            holder.itemView.setAlpha(0.6f);
+            holder.itemView.setOnClickListener(null);
         }
     }
 

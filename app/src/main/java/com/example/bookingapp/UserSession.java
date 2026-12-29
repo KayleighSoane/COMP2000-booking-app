@@ -9,7 +9,7 @@ public class UserSession {
     // private to prevent external instantiation
     private UserSession() {}
 
-    // singleton: only one instance of a class can exist
+    // synchronized = singleton: only one instance of a class can exist
     public static synchronized UserSession getInstance() {
         if (instance == null) { instance = new UserSession(); } // if no session is already created, create one
         return instance;

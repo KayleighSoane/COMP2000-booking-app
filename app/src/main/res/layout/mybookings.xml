@@ -56,22 +56,12 @@
             android:layout_height="match_parent"
             android:layout_weight="0.125"
             android:background="@color/white"
-            android:contentDescription="Filter"
+            android:contentDescription="Filter bookings by status"
+            android:minWidth="48dp"
+            android:minHeight="48dp"
             android:padding="5dp"
             android:scaleType="fitCenter"
             app:srcCompat="@drawable/ic_filter" />
-
-        <ImageButton
-            android:id="@+id/imageButton3"
-            android:layout_width="wrap_content"
-            android:layout_height="match_parent"
-            android:layout_weight="0.125"
-            android:background="@color/white"
-            android:contentDescription="History"
-            android:padding="5dp"
-            android:scaleType="fitCenter"
-            app:srcCompat="@drawable/ic_history"
-            tools:layout_weight="0.125" />
 
     </LinearLayout>
 
@@ -83,7 +73,8 @@
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/linearLayout3" />
+        app:layout_constraintTop_toBottomOf="@id/linearLayout3"
+        app:layout_constraintWidth_max="800dp" />
 
     <TextView
         android:id="@+id/notificationmessage2"

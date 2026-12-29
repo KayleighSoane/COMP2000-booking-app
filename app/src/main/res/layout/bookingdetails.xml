@@ -36,7 +36,7 @@
         android:layout_height="48dp"
         android:layout_margin="5dp"
         android:background="#74FFFFFF"
-        android:contentDescription="Back button"
+        android:contentDescription="Go back to my bookings"
         android:padding="5dp"
         android:scaleType="fitCenter"
         app:layout_constraintStart_toStartOf="parent"
@@ -59,6 +59,7 @@
             android:id="@+id/imageView8"
             android:layout_width="match_parent"
             android:layout_height="100dp"
+            android:contentDescription="Photograph of room layout"
             android:scaleType="centerCrop"
             tools:srcCompat="@tools:sample/backgrounds/scenic" />
 

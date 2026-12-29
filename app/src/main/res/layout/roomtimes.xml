@@ -39,7 +39,7 @@
         android:layout_height="48dp"
         android:layout_margin="5dp"
         android:background="#74FFFFFF"
-        android:contentDescription="Back button"
+        android:contentDescription="Go back to room details"
         android:padding="5dp"
         android:scaleType="fitCenter"
         app:layout_constraintStart_toStartOf="parent"
@@ -64,6 +64,7 @@
             android:id="@+id/imageView9"
             android:layout_width="match_parent"
             android:layout_height="100dp"
+            android:contentDescription="Photograph of room layout"
             android:scaleType="centerCrop"
             app:layout_constraintTop_toBottomOf="@+id/backbut"
             tools:srcCompat="@tools:sample/backgrounds/scenic" />

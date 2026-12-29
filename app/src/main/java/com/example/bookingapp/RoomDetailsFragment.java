@@ -53,22 +53,26 @@ public class RoomDetailsFragment extends Fragment {
         }
 
         CalendarView calendarView = view.findViewById(R.id.calendarView);
-        calendarView.setOnDateChangeListener ((view1, year, month, dayOfMonth) -> {
-            Calendar cal = Calendar.getInstance();
-            cal.set(year, month, dayOfMonth);
+        if (calendarView != null) {
+            calendarView.setMinDate(System.currentTimeMillis() - 1000); // prevent users from being able to book past dates. Greyed out and disabled.
 
-            SimpleDateFormat formatter = new SimpleDateFormat("EEE d MMMM", Locale.getDefault()); // output date as day, number, month
-            String selectedDate = formatter.format(cal.getTime()); // get date from calendar
+            calendarView.setOnDateChangeListener((view1, year, month, dayOfMonth) -> {
+                Calendar cal = Calendar.getInstance();
+                cal.set(year, month, dayOfMonth);
 
-            Bundle timeArgs = new Bundle();
-            timeArgs.putInt("roomId", roomId); // pass roomid to bookingtimes fragment
-            timeArgs.putString("selectedDate", selectedDate);
+                SimpleDateFormat formatter = new SimpleDateFormat("EEE d MMMM", Locale.getDefault()); // output date as day, number, month
+                String selectedDate = formatter.format(cal.getTime()); // get date from calendar
 
-            RoomTimesFragment timesFragment = new RoomTimesFragment();
-            timesFragment.setArguments(timeArgs); // pass calendar data to bookingtimes fragment
+                Bundle timeArgs = new Bundle();
+                timeArgs.putInt("roomId", roomId); // pass roomid to bookingtimes fragment
+                timeArgs.putString("selectedDate", selectedDate);
 
-            ((MainActivity) requireActivity()).replaceFragment(timesFragment); // replace fragment with bookingtimes fragment
-        });
+                RoomTimesFragment timesFragment = new RoomTimesFragment();
+                timesFragment.setArguments(timeArgs); // pass calendar data to bookingtimes fragment
+
+                ((MainActivity) requireActivity()).replaceFragment(timesFragment); // replace fragment with bookingtimes fragment
+            });
+        }
 
         return view;
 

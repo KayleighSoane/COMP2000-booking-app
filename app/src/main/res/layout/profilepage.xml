@@ -13,7 +13,8 @@
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent">
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintWidth_max="800dp">
 
         <Space
             android:layout_width="match_parent"
@@ -25,7 +26,8 @@
             android:layout_width="180dp"
             android:layout_height="180dp"
             android:layout_gravity="center_horizontal|center_vertical"
-            tools:srcCompat="@drawable/ic_account" />
+            android:contentDescription="User profile picture"
+            app:srcCompat="@drawable/ic_account" />
 
         <TextView
             android:id="@+id/username"
@@ -45,7 +47,7 @@
             android:id="@+id/LinearLayout2"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_gravity="bottom"
+            android:layout_gravity="bottom|center_horizontal"
             android:orientation="vertical">
 
             <com.google.android.material.card.MaterialCardView
@@ -71,6 +73,7 @@
                     android:layout_height="30dp"
                     android:layout_gravity="center_vertical|end"
                     android:layout_margin="14dp"
+                    android:importantForAccessibility="no"
                     android:rotation="270"
                     app:srcCompat="@drawable/m3_split_button_chevron_avd" />
             </com.google.android.material.card.MaterialCardView>
@@ -84,15 +87,6 @@
                 app:strokeColor="@color/grey"
                 app:strokeWidth="1dp">
 
-                <ImageView
-                    android:id="@+id/imageView5"
-                    android:layout_width="30dp"
-                    android:layout_height="30dp"
-                    android:layout_gravity="center_vertical|end"
-                    android:layout_margin="14dp"
-                    android:rotation="270"
-                    app:srcCompat="@drawable/m3_split_button_chevron_avd" />
-
                 <TextView
                     android:id="@+id/textView12"
                     android:layout_width="wrap_content"
@@ -100,6 +94,16 @@
                     android:padding="16dp"
                     android:text="Log out"
                     android:textSize="20sp" />
+
+                <ImageView
+                    android:id="@+id/imageView5"
+                    android:layout_width="30dp"
+                    android:layout_height="30dp"
+                    android:layout_gravity="center_vertical|end"
+                    android:layout_margin="14dp"
+                    android:importantForAccessibility="no"
+                    android:rotation="270"
+                    app:srcCompat="@drawable/m3_split_button_chevron_avd" />
 
             </com.google.android.material.card.MaterialCardView>
 

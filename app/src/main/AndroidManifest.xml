@@ -34,15 +34,8 @@
     Assignment 2 to do:
 
     TODO: Task checklist
-        Add cancellation and rejection reasons to cards?
-        App logo on login page
-        update UI - accessibility, design principles. Check NNgroup on youtube
-        Lecturer linked Figma course on dle - can we use it?
-        potentially simplify code? ensure it aligns with coursework teachings
-        tablet layout
-        Implement factory method for fragments
 
-        Factory (Creational):
+
         Singleton (Creational): in usersession. Only one instance of usersession can exist in memory.
         Adapter (Structural): All adapter files that connect card templates to display raw data as visual card views.
         Observer (Behavioural): Click listeners and UserApiConnection onSuccess and onError. notify other classes when data changes / events occur.
@@ -69,17 +62,12 @@
             - Roomadapter doesnt contain a direct hardcoded connection to mainroomsfragment. Instead relies on click listener.
               Means roomadapter can be used anywhere in the app such as requestroomsfragment.
 
-    // TODO: red notif badge when new requests & notifications?
-
-    If bookings are older than today, archive / delete from my bookings page?
-    Implement filter and history?
-
 
     CHANGES MADE TO INITIAL PLAN:
     changed booking slots to 30 min intervals
     changed room card layout, size was unnecessary
         tablet layout may be easier now with fragments
     simplify booking function -
-        too complicated for this coursework. Select one chip, no in-betweens
+        too complicated. Select one chip, no in-betweens
     multiple users can request the same time slot until a request gets approved
 -->

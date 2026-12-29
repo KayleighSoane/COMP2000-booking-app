@@ -27,7 +27,10 @@ public class RequestRoomsFragment extends Fragment {
         View view = inflater.inflate(R.layout.requestrooms, container, false);
 
         recyclerView = view.findViewById(R.id.reqrecyclerView);
-        recyclerView.setLayoutManager(new GridLayoutManager(requireContext(), 2)); // sets 2 columns
+
+        boolean isTablet = getResources().getConfiguration().smallestScreenWidthDp >= 600;
+        int columns = isTablet ? 3 : 2; // if tablet layout, 3 columns, else 2 columns
+        recyclerView.setLayoutManager(new GridLayoutManager(requireContext(), columns)); // sets 2 columns
         progressBar = view.findViewById(R.id.progressBar4);
 
         if (progressBar != null) progressBar.setVisibility(View.VISIBLE);
