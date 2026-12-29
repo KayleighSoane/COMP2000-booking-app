@@ -31,10 +31,6 @@
 </manifest>
 
 <!--
-    Assignment 2 to do:
-
-    TODO: Task checklist
-
 
         Singleton (Creational): in usersession. Only one instance of usersession can exist in memory.
         Adapter (Structural): All adapter files that connect card templates to display raw data as visual card views.

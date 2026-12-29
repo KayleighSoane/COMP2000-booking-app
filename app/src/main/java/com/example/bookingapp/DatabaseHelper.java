@@ -163,7 +163,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
     public List<BookingDataModel> getRequestsForRoom(int roomId) {
         List<BookingDataModel> requestList = new ArrayList<>();
         SQLiteDatabase db = this.getReadableDatabase();
-        Cursor cursor = db.rawQuery("SELECT * FROM " + TABLE_BOOKINGS + " WHERE room_id = ? AND status = ?", new String[]{String.valueOf(roomId), "Pending"});
+        Cursor cursor = db.rawQuery("SELECT * FROM " + TABLE_BOOKINGS + " WHERE room_id = ? AND status = ? ORDER BY booking_id DESC", new String[]{String.valueOf(roomId), "Pending"});
 
         if (cursor.moveToFirst()) {
             do {
@@ -221,7 +221,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         String today = sdf.format(new Date());
         db.execSQL("UPDATE " + TABLE_BOOKINGS + " SET status = 'Expired' WHERE date < ? AND status = 'Approved'", new String[]{today});
 
-        String query = "SELECT * FROM " + TABLE_BOOKINGS + " WHERE user_id = ? ORDER BY date DESC, time DESC"; // order by date and time descending
+        String query = "SELECT * FROM " + TABLE_BOOKINGS + " WHERE user_id = ? ORDER BY booking_id DESC"; // order by date and time descending
         Cursor cursor = db.rawQuery(query, new String[]{String.valueOf(userId)});
 
         if (cursor.moveToFirst()) {

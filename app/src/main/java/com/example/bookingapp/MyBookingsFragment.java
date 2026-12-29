@@ -53,8 +53,11 @@ public class MyBookingsFragment extends Fragment {
             btnFilter.setOnClickListener(v -> {
                 PopupMenu popup = new PopupMenu(requireContext(), btnFilter); // built-in popup anchors to filter icon
                 popup.getMenu().add("All");
-                popup.getMenu().add("Upcoming");
-                popup.getMenu().add("Past");
+                popup.getMenu().add("Approved");
+                popup.getMenu().add("Rejected");
+                popup.getMenu().add("Pending");
+                popup.getMenu().add("Cancelled");
+                popup.getMenu().add("Expired");
                 popup.show();
 
                 popup.setOnMenuItemClickListener(item -> {
@@ -90,6 +93,8 @@ public class MyBookingsFragment extends Fragment {
                 requireActivity().runOnUiThread(() -> {
                     if (progressBar != null) progressBar.setVisibility(View.GONE);
 
+                    fullBookingsList = myBookings; // save full list for filtering
+
                     if (myBookings.isEmpty()) {
                         empty.setVisibility(View.VISIBLE);
                         recyclerView.setVisibility(View.GONE);
@@ -117,7 +122,7 @@ public class MyBookingsFragment extends Fragment {
     }
 
     // filter bookings by status
-    // doesn't query database so is faster and doesnt block threads
+    // doesn't query database so is faster and doesn't block threads
     private void applyFilter(String selectedFilter) {
         if ("All".equalsIgnoreCase(selectedFilter)) { // if set to all, dont filter
             recyclerView.setAdapter(new BookingAdapter(fullBookingsList, booking -> openBookingDetails(booking)));
